@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetheria Noir — Digital Art &amp; Fine Paintings</title>
+<meta name="description" content="Interactive portfolio of Aetheria Noir. Digital artworks, fine oil paintings, and custom commissions exploring shadow, light, and nocturnal emotion.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Aetheria Noir — Digital Art &amp; Fine Paintings">
+<meta property="og:description" content="Interactive portfolio showcasing digital art and oil paintings that explore the boundaries between shadow and light.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a' stroke='%2300f0ff' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='%2300f0ff'%3EAN%3C/text%3E%3C/svg%3E">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Styles -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-name">Aetheria Noir</div>
+    <div class="preloader-bar"><div class="preloader-fill" id="preloader-fill"></div></div>
+    <div class="preloader-tagline">Entering the studio&hellip;</div>
+  </div>
+</div>
+
+<!-- ============ CUSTOM CURSOR ============ -->
+<div class="cursor cursor-outer" id="cursor-outer" aria-hidden="true">
+  <span class="cursor-label" id="cursor-label"></span>
+</div>
+<div class="cursor cursor-inner" id="cursor-inner" aria-hidden="true"></div>
+
+<!-- ============ SCROLL PROGRESS BAR ============ -->
+<div class="top-progress" aria-hidden="true"><div class="top-progress-fill" id="top-progress-fill"></div></div>
+
+<!-- ============ THREE.JS CANVAS ============ -->
+<div id="webgl-bg" aria-hidden="true"></div>
+
+<!-- ============ NAVIGATION ============ -->
+<header class="site-nav" id="site-nav">
+  <div class="nav-bar">
+    <a class="nav-logo" href="#hero" aria-label="Aetheria Noir, back to top">
+      <span class="logo-mark">AN</span>
+      <span class="logo-word">Aetheria Noir</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#gallery" class="nav-link">Work</a>
+      <a href="#process" class="nav-link">Story</a>
+      <a href="#testimonials" class="nav-link">Praise</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <a class="btn btn-primary btn-sm magnetic" href="#contact" data-cursor="INQUIRE">Commission a Piece</a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Menu" aria-expanded="false">
+      <span class="hamburger"><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <nav aria-label="Mobile">
+    <a href="#about">About</a>
+    <a href="#gallery">Selected Works</a>
+    <a href="#process">Creative Story</a>
+    <a href="#testimonials">Praise</a>
+    <a href="#contact">Contact</a>
+    <a href="#contact" class="btn btn-primary" style="margin-top:1.5rem">Commission a Piece</a>
+  </nav>
+</div>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="section hero" id="hero">
+    <div class="hero-ambient-ring" aria-hidden="true"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span class="eyebrow-text">Digital Artist &amp; Oil Painter</span>
+      </div>
+      <h1 class="hero-title" aria-label="Aetheria Noir">
+        <span class="hero-line"><span class="hero-word">Aetheria</span></span>
+        <span class="hero-line"><span class="hero-word hero-word--accent">Noir</span></span>
+      </h1>
+      <p class="hero-lead">Where nocturnal shadow meets luminous pigment &mdash; crafting evocative digital worlds and original paintings for private collectors and visionary spaces.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary magnetic" href="#gallery" data-cursor="EXPLORE">
+          <span>Explore Selected Works</span>
+          <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="btn btn-ghost magnetic" href="#contact">Request a Commission</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-val"><span class="stat-num" data-count="150">0</span><span class="stat-plus">+</span></div>
+          <span class="stat-label">Original Works</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="stat-val"><span class="stat-num" data-count="42">0</span><span class="stat-plus">+</span></div>
+          <span class="stat-label">Exhibitions</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <div class="stat-val"><span class="stat-num" data-count="12">0</span></div>
+          <span class="stat-label">Years in Studio</span>
+        </div>
+      </div>
+    </div>
+    <a class="scroll-indicator" href="#about" aria-label="Scroll to About">
+      <span class="scroll-text">Scroll to enter</span>
+      <span class="scroll-line"></span>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual spotlight-card" data-tilt>
+          <div class="about-frame">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=720&h=900&fit=crop&auto=format&q=80" alt="Portrait of the artist in moody studio lighting">
+            <div class="about-frame-vignette"></div>
+          </div>
+          <div class="about-badge">
+            <span class="badge-dot"></span>
+            <span>Studio Archive &middot; Vol. IV</span>
+          </div>
+          <div class="about-accent-box" aria-hidden="true"></div>
+        </div>
+        <div class="about-text">
+          <div class="section-label">
+            <span class="label-line"></span><span>The Artist</span>
+          </div>
+          <h2 class="section-title reveal-up">Carving light out<br>of quiet darkness</h2>
+          <div class="about-body reveal-up">
+            <p>Working at the intersection of classical oil glazing and contemporary digital synthesis, my practice treats darkness not as absence, but as architecture. Shadows hold the silence; light becomes the pulse.</p>
+            <p>Over twelve years across studio canvases and high-resolution digital editions, every composition begins in nocturnal observation &mdash; neon reflections on rain-soaked slate, architectural stillness, and unspoken human tension.</p>
+          </div>
+          <blockquote class="about-quote reveal-up">
+            <p>&ldquo;I don&rsquo;t paint what stands in daylight. I paint what lingers after the room goes dark.&rdquo;</p>
+          </blockquote>
+          <div class="tag-row reveal-up">
+            <span class="tag">Digital Synthesis</span>
+            <span class="tag">Oil on Linen</span>
+            <span class="tag">Mixed Media</span>
+            <span class="tag">Custom Commissions</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCROLL TILES MARQUEE ============ -->
+  <section class="scroll-tiles-band" aria-label="Artwork detail strip">
+    <div class="tiles-header container">
+      <span class="tiles-caption">Texture &amp; Pigment Study</span>
+      <span class="tiles-caption muted">Scroll to shift archive</span>
+    </div>
+    <div class="tiles-row" id="tiles-row-1">
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 1"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 2"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 3"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 4"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 5"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 6"></div>
+      <!-- duplicate set for seamless continuous travel -->
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+    </div>
+    <div class="tiles-row tiles-row--reverse" id="tiles-row-2">
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 7"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 8"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 9"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 10"></div>
+      <div class="scroll-tile"><img src="assets/art/nocturnal-rain.jpg" alt="Nocturnal rain street light study"></div>
+      <div class="scroll-tile"><img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=420&h=280&fit=crop&auto=format&q=80" alt="Pigment study 12"></div>
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+      <div class="scroll-tile" aria-hidden="true"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=420&h=280&fit=crop&auto=format&q=80" alt=""></div>
+    </div>
+  </section>
+
+  <!-- ============ GALLERY (PINNED HORIZONTAL SCROLL) ============ -->
+  <section class="section gallery" id="gallery">
+    <div class="gallery-stage">
+      <div class="gallery-top">
+        <div class="container gallery-head-row">
+          <div>
+            <div class="section-label">
+              <span class="label-line"></span><span>Portfolio</span>
+            </div>
+            <h2 class="section-title">Selected Works</h2>
+          </div>
+          <div class="gallery-controls">
+            <div class="gallery-filters" role="group" aria-label="Filter artworks">
+              <button class="filter-btn active" type="button" data-filter="all">All Works</button>
+              <button class="filter-btn" type="button" data-filter="digital">Digital Art</button>
+              <button class="filter-btn" type="button" data-filter="painting">Oil Paintings</button>
+            </div>
+            <span class="gallery-counter" id="gallery-counter">08 Pieces &middot; Click any to inspect</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-viewport">
+        <div class="gallery-track" id="gallery-track">
+
+          <article class="gallery-card spotlight-card" data-category="digital"
+            data-title="Echoes of Neon"
+            data-medium="Digital Synthesis &middot; Archival Pigment Print"
+            data-year="2024"
+            data-size="90 &times; 120 cm"
+            data-status="Edition 4 / 15 Available"
+            data-story="Born during a rainstorm overlooking the empty freight yards. Neon light dissolves into cold cobalt fog, leaving only architectural silhouettes and electric reflections.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Echoes of Neon">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=640&h=800&fit=crop&auto=format&q=80" alt="Echoes of Neon digital artwork">
+                <span class="gallery-pill">Edition 4/15</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Digital &middot; 2024</span>
+                <h3>Echoes of Neon</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="painting"
+            data-title="Midnight Cathedral"
+            data-medium="Oil &amp; Cold Wax on Belgian Linen"
+            data-year="2024"
+            data-size="140 &times; 180 cm"
+            data-status="Original Available"
+            data-story="Fourteen translucent glazes of Prussian blue, bone black, and muted ochre built over seven weeks. Designed to shift colour temperature as room light fades toward dusk.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Midnight Cathedral">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=640&h=800&fit=crop&auto=format&q=80" alt="Midnight Cathedral oil painting">
+                <span class="gallery-pill gallery-pill--gold">Original</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Oil on Linen &middot; 2024</span>
+                <h3>Midnight Cathedral</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="digital"
+            data-title="Neural Bloom"
+            data-medium="Generative &amp; Hand-Painted Digital"
+            data-year="2024"
+            data-size="100 &times; 125 cm"
+            data-status="Edition 2 / 10 Available"
+            data-story="An exploration of organic growth inside synthetic space. Hand-brushed textures layered over procedural light fields create suspended luminescence.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Neural Bloom">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=640&h=800&fit=crop&auto=format&q=80" alt="Neural Bloom digital artwork">
+                <span class="gallery-pill">Edition 2/10</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Digital &middot; 2024</span>
+                <h3>Neural Bloom</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="painting"
+            data-title="Submerged Light"
+            data-medium="Mixed Media &amp; Oil on Panel"
+            data-year="2023"
+            data-size="110 &times; 140 cm"
+            data-status="Original Available"
+            data-story="Heavy impasto valleys scratched back to reveal gilded underpainting underneath. The surface captures directional gallery lighting like water under ice.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Submerged Light">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=640&h=800&fit=crop&auto=format&q=80" alt="Submerged Light mixed media painting">
+                <span class="gallery-pill gallery-pill--gold">Original</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Mixed Media &middot; 2023</span>
+                <h3>Submerged Light</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="digital"
+            data-title="Fractured Dusk"
+            data-medium="Digital Painting &middot; Metallic Gicl&eacute;e"
+            data-year="2023"
+            data-size="80 &times; 100 cm"
+            data-status="Edition 7 / 20 Available"
+            data-story="Studies in atmospheric distortion. Sharp geometric planes interrupt soft horizon gradients, evoking the moment artificial twilight overtakes natural sunset.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Fractured Dusk">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=640&h=800&fit=crop&auto=format&q=80" alt="Fractured Dusk digital artwork">
+                <span class="gallery-pill">Edition 7/20</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Digital &middot; 2023</span>
+                <h3>Fractured Dusk</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="painting"
+            data-title="The Last Garden"
+            data-medium="Oil on Raw Canvas"
+            data-year="2023"
+            data-size="150 &times; 190 cm"
+            data-status="Private Collection &middot; Prints Available"
+            data-story="Wild botanical silhouettes emerging from deep charcoal soot. Painted entirely with palette knives and wide hog-bristle brushes during winter residency.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect The Last Garden">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=640&h=800&fit=crop&auto=format&q=80" alt="The Last Garden oil painting">
+                <span class="gallery-pill">Print Edition</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Oil on Canvas &middot; 2023</span>
+                <h3>The Last Garden</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="digital"
+            data-title="Signal Decay"
+            data-medium="Digital &amp; Custom Shader Capture"
+            data-year="2022"
+            data-size="95 &times; 120 cm"
+            data-status="Edition 1 / 5 Available"
+            data-story="Captured from a custom real-time WebGL fluid simulation then overpainted frame-by-frame to anchor chaotic motion into still composition.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Signal Decay">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=640&h=800&fit=crop&auto=format&q=80" alt="Signal Decay digital artwork">
+                <span class="gallery-pill">Edition 1/5</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Digital &middot; 2022</span>
+                <h3>Signal Decay</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+          <article class="gallery-card spotlight-card" data-category="painting"
+            data-title="Portrait of Rain"
+            data-medium="Oil &amp; Charcoal on Linen"
+            data-year="2022"
+            data-size="120 &times; 150 cm"
+            data-status="Original Available"
+            data-story="Vertical washes of turpentine and charcoal ground dissolve figure into weather, holding only a single pale reflection along the jaw and collar.">
+            <button type="button" class="gallery-link" data-cursor="VIEW" aria-label="Inspect Portrait of Rain">
+              <div class="gallery-img">
+                <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=640&h=800&fit=crop&auto=format&q=80" alt="Portrait of Rain oil painting">
+                <span class="gallery-pill gallery-pill--gold">Original</span>
+              </div>
+              <div class="gallery-info">
+                <span class="gallery-cat">Oil on Linen &middot; 2022</span>
+                <h3>Portrait of Rain</h3>
+                <span class="gallery-cta">Inspect &amp; Inquire &rarr;</span>
+              </div>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROCESS / SCROLL STORYTELLING ============ -->
+  <section class="section process" id="process">
+    <div class="container">
+      <div class="process-header">
+        <div class="section-label"><span class="label-line"></span><span>Creative Story</span></div>
+        <h2 class="section-title reveal-up">How a piece comes to life</h2>
+      </div>
+
+      <div class="process-layout">
+        <!-- Left: narrative stages -->
+        <div class="process-narrative">
+          <div class="process-rail" aria-hidden="true">
+            <div class="progress-track"></div>
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="stage active" data-stage="0">
+            <span class="stage-num">01</span>
+            <h3>Nocturnal Inspiration</h3>
+            <p>Every piece starts before a brush touches canvas or stylus meets glass. Empty streets at 3&nbsp;am, sodium vapor cutting through fog, wet asphalt holding scattered light &mdash; I gather raw fragments of mood until a composition insists on existing.</p>
+            <img class="stage-mobile-img" src="assets/art/nocturnal-rain.jpg" alt="Rain-slicked nocturnal street illuminated by warm lights">
+          </div>
+
+          <div class="stage" data-stage="1">
+            <span class="stage-num">02</span>
+            <h3>Instinctive Sketch</h3>
+            <p>Rough silhouettes pulled straight out of dark tonal grounds. I work rapidly with charcoal or broad digital strokes &mdash; ten loose studies in an hour, discarding nine to protect the raw energy of the tenth.</p>
+            <img class="stage-mobile-img" src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=720&h=520&fit=crop&auto=format&q=80" alt="Artist tools and rough sketching">
+          </div>
+
+          <div class="stage" data-stage="2">
+            <span class="stage-num">03</span>
+            <h3>Obsessive Refinement</h3>
+            <p>Layers settle slowly over days or weeks. Thin oil glazes and custom digital grain textures build depth from within. Hours go into calibrating a single shadow so the highlight beside it breathes.</p>
+            <img class="stage-mobile-img" src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=720&h=520&fit=crop&auto=format&q=80" alt="Layering pigments on canvas">
+          </div>
+
+          <div class="stage" data-stage="3">
+            <span class="stage-num">04</span>
+            <h3>The Final Breath</h3>
+            <p>One crisp stroke of luminous cyan or molten gold breaks the tension. When the studio lights go off and the piece still holds its presence in near-darkness, it is ready to enter a collection.</p>
+            <img class="stage-mobile-img" src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=720&h=520&fit=crop&auto=format&q=80" alt="Completed expressive painting">
+          </div>
+        </div>
+
+        <!-- Right: sticky evolving visual frame (desktop) -->
+        <div class="process-visual-sticky">
+          <div class="process-frame spotlight-card">
+            <div class="process-img-wrap active" data-stage-img="0">
+              <img src="assets/art/nocturnal-rain.jpg" alt="Phase 01: Rain-soaked night street inspiration">
+              <div class="process-caption"><span>01 / 04</span><strong>Atmospheric Study</strong></div>
+            </div>
+            <div class="process-img-wrap" data-stage-img="1">
+              <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&h=960&fit=crop&auto=format&q=80" alt="Phase 02: Instinctive sketch">
+              <div class="process-caption"><span>02 / 04</span><strong>Gesture &amp; Mass</strong></div>
+            </div>
+            <div class="process-img-wrap" data-stage-img="2">
+              <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=800&h=960&fit=crop&auto=format&q=80" alt="Phase 03: Layering and refinement">
+              <div class="process-caption"><span>03 / 04</span><strong>Pigment Glazing</strong></div>
+            </div>
+            <div class="process-img-wrap" data-stage-img="3">
+              <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=800&h=960&fit=crop&auto=format&q=80" alt="Phase 04: Completed piece">
+              <div class="process-caption"><span>04 / 04</span><strong>Final Exhibition Piece</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS ============ -->
+  <section class="section testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-label"><span class="label-line"></span><span>Collectors &amp; Curators</span></div>
+      <h2 class="section-title reveal-up">Words from private collections</h2>
+      <div class="testimonial-grid">
+
+        <figure class="testimonial-card spotlight-card reveal-up">
+          <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>
+            <p>&ldquo;Commissioning Midnight Cathedral transformed our main gallery wing. Visitors consistently stop mid-conversation just to watch how the dark glazes shift as evening light drops.&rdquo;</p>
+          </blockquote>
+          <figcaption>
+            <div class="tc-avatar"><img src="https://i.pravatar.cc/96?img=12" alt="Portrait of Marcus Webb"></div>
+            <div><strong>Marcus Webb</strong><span>Gallery Director, Lumina Space</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card spotlight-card reveal-up">
+          <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>
+            <p>&ldquo;Their mastery over shadow and neon warmth is unmatched. Every work carries tension and stillness at once &mdash; I now own four originals and two archival editions.&rdquo;</p>
+          </blockquote>
+          <figcaption>
+            <div class="tc-avatar"><img src="https://i.pravatar.cc/96?img=32" alt="Portrait of Lena Karova"></div>
+            <div><strong>Lena Karova</strong><span>Private Art Collector</span></div>
+          </figcaption>
+        </figure>
+
+        <figure class="testimonial-card spotlight-card reveal-up">
+          <div class="tc-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <blockquote>
+            <p>&ldquo;The digital series commissioned for our studio headquarters carries the tactile weight of traditional oil. Seamless collaboration from early sketch to installation.&rdquo;</p>
+          </blockquote>
+          <figcaption>
+            <div class="tc-avatar"><img src="https://i.pravatar.cc/96?img=68" alt="Portrait of James Osei"></div>
+            <div><strong>James Osei</strong><span>Creative Director, Verve Architecture</span></div>
+          </figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT & CONVERSION ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-text">
+          <div class="section-label"><span class="label-line"></span><span>Inquiries &amp; Commissions</span></div>
+          <h2 class="section-title reveal-up">Got a vision?<br>Let&rsquo;s bring it into light.</h2>
+          <p class="contact-lead reveal-up">Available for bespoke paintings, digital album &amp; editorial artwork, architectural installations, and private acquisitions.</p>
+
+          <div class="availability-pill reveal-up">
+            <span class="status-pulse" aria-hidden="true"></span>
+            <span>Currently accepting commissions &mdash; replies within 24h</span>
+          </div>
+
+          <div class="contact-links reveal-up">
+            <div class="email-row">
+              <a href="mailto:hello@aetheria.example" class="contact-email">hello@aetheria.example</a>
+              <button type="button" class="copy-email-btn" id="copy-email-btn" aria-label="Copy email address">Copy</button>
+            </div>
+            <div class="social-row">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-link magnetic">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" stroke="none"/></svg>
+              </a>
+              <a href="https://behance.net" target="_blank" rel="noopener noreferrer" aria-label="Behance" class="social-link magnetic">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M7.5 11c1.38 0 2.5-1.12 2.5-2.5S8.88 6 7.5 6H3v5h4.5zm0 2H3v5h4.5c1.38 0 2.5-1.12 2.5-2.5S8.88 13 7.5 13zM21 13.5c0-2.49-2.01-4.5-4.5-4.5S12 11.01 12 13.5s2.01 4.5 4.5 4.5c1.8 0 3.36-1.06 4.08-2.59h-2.25c-.43.6-1.1 1-1.83 1-.97 0-1.8-.62-2.1-1.5H21v-.41zM14.42 12.5c.3-.88 1.13-1.5 2.08-1.5s1.78.62 2.08 1.5h-4.16zM15 6h6v1.5h-6z"/></svg>
+              </a>
+              <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" aria-label="Dribbble" class="social-link magnetic">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+              </a>
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" aria-label="X" class="social-link magnetic">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap spotlight-card reveal-up">
+          <!-- Set data-endpoint to a Formspree / Web3Forms / custom API endpoint when live -->
+          <form class="contact-form" id="contact-form" action="mailto:hello@aetheria.example" method="post" enctype="text/plain" data-endpoint="" novalidate>
+            <div class="field">
+              <span class="field-heading">What are you looking for?</span>
+              <div class="inquiry-pills" role="radiogroup" aria-label="Inquiry type">
+                <button type="button" class="inquiry-pill active" data-type="Custom Commission">Commission</button>
+                <button type="button" class="inquiry-pill" data-type="Acquire Original / Print">Acquire Work</button>
+                <button type="button" class="inquiry-pill" data-type="Collaboration / Editorial">Collaboration</button>
+              </div>
+              <input type="hidden" id="f-type" name="inquiryType" value="Custom Commission">
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="f-name">Name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" placeholder="Your full name" required aria-describedby="f-name-err">
+                <p class="field-error" id="f-name-err" hidden>Please enter your name.</p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@domain.com" required aria-describedby="f-email-err">
+                <p class="field-error" id="f-email-err" hidden>Please enter a valid email address.</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="f-subject">Subject</label>
+              <input id="f-subject" name="subject" type="text" placeholder="e.g., 120cm Oil Painting Commission" required aria-describedby="f-subject-err">
+              <p class="field-error" id="f-subject-err" hidden>Please enter a subject.</p>
+            </div>
+
+            <div class="field">
+              <label for="f-message">Project Details / Message</label>
+              <textarea id="f-message" name="message" rows="4" placeholder="Tell me about the space, piece, timeline, or idea..." required aria-describedby="f-message-err"></textarea>
+              <p class="field-error" id="f-message-err" hidden>Please write a message.</p>
+            </div>
+
+            <button class="btn btn-primary btn-full magnetic" type="submit" id="submit-btn">
+              <span>Send Inquiry</span>
+              <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="form-status-box" id="form-status-box" hidden>
+              <p class="form-status" id="form-status" role="status"></p>
+              <a class="btn btn-ghost btn-sm" id="mailto-fallback" href="#" hidden>Open in Email App</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ ARTWORK LIGHTBOX MODAL ============ -->
+<div class="art-modal" id="art-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="art-modal-backdrop" id="art-modal-backdrop"></div>
+  <div class="art-modal-dialog">
+    <button class="art-modal-close" id="art-modal-close" type="button" aria-label="Close artwork inspector">&times;</button>
+    <div class="art-modal-grid">
+      <div class="art-modal-media">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <div class="art-modal-details">
+        <span class="modal-status" id="modal-status"></span>
+        <h3 class="modal-title" id="modal-title"></h3>
+        <dl class="modal-meta">
+          <div><dt>Medium</dt><dd id="modal-medium"></dd></div>
+          <div><dt>Dimensions</dt><dd id="modal-size"></dd></div>
+          <div><dt>Year</dt><dd id="modal-year"></dd></div>
+        </dl>
+        <p class="modal-story" id="modal-story"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-primary btn-full" id="modal-inquire-btn">
+            <span>Inquire About This Piece</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3.5 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <p class="footer-name" aria-hidden="true">Aetheria Noir</p>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Aetheria Noir Studio</span>
+      <a href="#hero" class="back-to-top" aria-label="Back to top">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Back to top</span>
+      </a>
+      <div class="footer-links">
+        <a href="#gallery">Works</a>
+        <a href="#process">Story</a>
+        <a href="#contact">Commission</a>
+        <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">Motion: On</button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ SCRIPTS ============ -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+(function () {
+  'use strict';
+
+  /* 1. Top Scroll Progress */
+  const progressBar = document.getElementById('v4-progress');
+  window.addEventListener('scroll', () => {
+    if (!progressBar) return;
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progressBar.style.width = ((window.scrollY / max) * 100).toFixed(2) + '%';
+  }, { passive: true });
+
+  /* 2. Spotlight Radial Glow Tracking (Obsidian Gold) */
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.v4-spotlight').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      });
+    });
+  }
+
+  /* 3. Mobile Drawer */
+  const menuBtn = document.getElementById('v4-menu-btn');
+  const drawer = document.getElementById('v4-drawer');
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') === 'true';
+      menuBtn.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        menuBtn.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+      });
+    });
+  }
+
+  /* 4. Three.js Liquid Canvas Hero (Obsidian & Gold) */
+  const stage = document.getElementById('v4-liquid-stage');
+  const canvas = document.getElementById('v4-liquid-canvas');
+  const fallbackImg = document.getElementById('v4-stage-fallback');
+  const stageTitle = document.getElementById('v4-stage-title');
+  const stageLabel = document.getElementById('v4-stage-label');
+  let texLoader, liquidUniforms, renderer;
+
+  function loadPaintingTexture(url) {
+    if (!texLoader || !liquidUniforms) return;
+    texLoader.setCrossOrigin('anonymous');
+    texLoader.load(url, (tex) => {
+      tex.minFilter = THREE.LinearFilter;
+      tex.magFilter = THREE.LinearFilter;
+      liquidUniforms.uTex.value = tex;
+      liquidUniforms.uImgAspect.value = tex.image.width / Math.max(1, tex.image.height);
+    });
+  }
+
+  function initLiquidCanvas() {
+    if (typeof THREE === 'undefined' || !canvas || !stage) return;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    } catch {
+      return;
+    }
+    const rect = stage.getBoundingClientRect();
+    renderer.setSize(rect.width, rect.height, false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    texLoader = new THREE.TextureLoader();
+    liquidUniforms = {
+      uTex:       { value: null },
+      uTime:      { value: 0 },
+      uMouse:     { value: new THREE.Vector2(0.5, 0.5) },
+      uVelo:      { value: 0 },
+      uAspect:    { value: rect.width / Math.max(1, rect.height) },
+      uImgAspect: { value: 0.8 }
+    };
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: liquidUniforms,
+      vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position,1.0); }`,
+      fragmentShader: `
+        uniform sampler2D uTex;
+        uniform float uTime;
+        uniform vec2 uMouse;
+        uniform float uVelo;
+        uniform float uAspect;
+        uniform float uImgAspect;
+        varying vec2 vUv;
+        void main() {
+          vec2 uv = vUv;
+          if (uAspect > uImgAspect) {
+            float sc = uImgAspect / uAspect;
+            uv.y = (uv.y - 0.5) * sc + 0.5;
+          } else {
+            float sc = uAspect / uImgAspect;
+            uv.x = (uv.x - 0.5) * sc + 0.5;
+          }
+          vec2 diff = vUv - uMouse;
+          diff.x *= uAspect;
+          float dist = length(diff);
+          float ripple = exp(-dist * 5.0) * sin(dist * 24.0 - uTime * 5.0) * (0.012 + uVelo * 0.025);
+          vec2 dir = dist > 0.001 ? normalize(diff) : vec2(0.0);
+
+          float r = texture2D(uTex, clamp(uv + dir * ripple * 1.15, 0.0, 1.0)).r;
+          float g = texture2D(uTex, clamp(uv + dir * ripple, 0.0, 1.0)).g;
+          float b = texture2D(uTex, clamp(uv + dir * ripple * 0.85, 0.0, 1.0)).b;
+          vec3 col = vec3(r, g, b);
+          col += vec3(0.79, 0.64, 0.35) * exp(-dist * 4.5) * (0.06 + uVelo * 0.14);
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+    loadPaintingTexture(fallbackImg.src);
+
+    let targetX = 0.5, targetY = 0.5, velo = 0;
+    stage.addEventListener('mousemove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width;
+      const ny = 1 - (e.clientY - r.top) / r.height;
+      velo = Math.min(1, velo + Math.hypot(nx - targetX, ny - targetY) * 4.5);
+      targetX = nx;
+      targetY = ny;
+    });
+    stage.addEventListener('mouseleave', () => { targetX = 0.5; targetY = 0.5; });
+
+    const clock = new THREE.Clock();
+    function tick() {
+      requestAnimationFrame(tick);
+      if (!liquidUniforms.uTex.value) return;
+      liquidUniforms.uTime.value = clock.getElapsedTime();
+      liquidUniforms.uMouse.value.x += (targetX - liquidUniforms.uMouse.value.x) * 0.09;
+      liquidUniforms.uMouse.value.y += (targetY - liquidUniforms.uMouse.value.y) * 0.09;
+      velo *= 0.92;
+      liquidUniforms.uVelo.value = velo;
+      renderer.render(scene, camera);
+    }
+    tick();
+
+    window.addEventListener('resize', () => {
+      const r = stage.getBoundingClientRect();
+      renderer.setSize(r.width, r.height, false);
+      liquidUniforms.uAspect.value = r.width / Math.max(1, r.height);
+    });
+  }
+  initLiquidCanvas();
+
+  const stageSwitcher = document.getElementById('v4-stage-switcher');
+  function selectHeroPlate(btn) {
+    if (!btn) return;
+    stageSwitcher?.querySelectorAll('.v4-plate-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (fallbackImg) fallbackImg.src = btn.dataset.src || '';
+    if (stageTitle) stageTitle.textContent = btn.dataset.title || '';
+    if (stageLabel) stageLabel.textContent = btn.dataset.label || '';
+    if (btn.dataset.src) loadPaintingTexture(btn.dataset.src);
+  }
+  stageSwitcher?.addEventListener('click', (e) => {
+    const btn = e.target.closest('.v4-plate-btn');
+    if (btn) selectHeroPlate(btn);
+  });
+
+  /* 5. GSAP Registration + Giant-Type-Pass + Pinned Photo-Chapters */
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+
+    // LIGHT FROM SHADOW painting glide inside letterforms
+    const passText = document.getElementById('v4-pass-text');
+    if (passText) {
+      gsap.to(passText, {
+        backgroundPosition: '50% 82%',
+        ease: 'none',
+        scrollTrigger: { trigger: '#practice', start: 'top bottom', end: 'bottom top', scrub: true }
+      });
+    }
+
+    // Pinned Scroll Photo-Chapters Wipe
+    const chapterMeta = [
+      { step: 'Chapter 01 / 04', title: '01. Nocturnal Observation', desc: 'Walking silent streets after rainfall, studying how warm amber light reflects off dark stone and wet slate.' },
+      { step: 'Chapter 02 / 04', title: '02. Instinctive Study', desc: 'Rough silhouettes pulled out of toned grounds, ten charcoal sketches in an hour so only raw momentum survives.' },
+      { step: 'Chapter 03 / 04', title: '03. Layered Glazing', desc: 'Translucent coats of oil and cold wax built patiently across weeks so dark passages glow from within.' },
+      { step: 'Chapter 04 / 04', title: '04. Final Exhibition Piece', desc: 'When the studio lights drop and the canvas still holds the entire room in quiet tension, the work is complete.' }
+    ];
+
+    const wipes = [...document.querySelectorAll('.v4-ch-wipe')];
+    const chStep = document.getElementById('v4-ch-step');
+    const chTitle = document.getElementById('v4-ch-title');
+    const chDesc = document.getElementById('v4-ch-desc');
+    const chBarFill = document.getElementById('v4-ch-bar-fill');
+    const chDots = [...document.querySelectorAll('.v4-ch-dots i')];
+
+    if (wipes.length) {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#chapters',
+          start: 'top top',
+          end: '+=2400',
+          pin: '#v4-chapters-sticky',
+          scrub: 0.6,
+          onUpdate: (self) => {
+            const idx = Math.min(3, Math.floor(self.progress * 3.99));
+            const c = chapterMeta[idx];
+            if (chStep) chStep.textContent = c.step;
+            if (chTitle) chTitle.textContent = c.title;
+            if (chDesc) chDesc.textContent = c.desc;
+            if (chBarFill) chBarFill.style.width = ((idx + 1) * 25) + '%';
+            chDots.forEach((d, i) => d.classList.toggle('on', i <= idx));
+          }
+        }
+      });
+      wipes.forEach((w, idx) => {
+        tl.to(w, { clipPath: 'inset(0% 0 0 0)', ease: 'none', duration: 1 }, idx * 1.1);
+      });
+    }
+  }
+
+  /* 6. Darkroom Hover-Peek Archive + Live Database Sync + Modal Lightbox */
+  const peekList = document.getElementById('v4-peek-list');
+  const filterAllBtn = document.getElementById('v4-filter-all');
+  const pImg = document.getElementById('v4-preview-img');
+  const pTitle = document.getElementById('v4-p-title');
+  const pMeta = document.getElementById('v4-p-meta');
+  const pPrice = document.getElementById('v4-p-price');
+  const pStory = document.getElementById('v4-p-story');
+  const pStatus = document.getElementById('v4-p-status');
+  let activeCat = 'all';
+  let activeItem = {
+    title: 'Echoes of Ember',
+    status: 'Edition 4 / 15',
+    meta: 'Digital Synthesis · 90 × 120 cm · 2024',
+    price: '',
+    story: 'Born during a late-night downpour overlooking empty railyards. Electric amber and ochre cut through cold slate shadow.',
+    img: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&h=1120&fit=crop&auto=format&q=85'
+  };
+
+  function getRows() {
+    return peekList ? [...peekList.querySelectorAll('li')] : [];
+  }
+
+  function preloadRowImages() {
+    getRows().forEach((li) => {
+      if (li.dataset.img) {
+        const preload = new Image();
+        preload.src = li.dataset.img;
+      }
+    });
+  }
+  preloadRowImages();
+
+  function selectPeekRow(li) {
+    if (!li) return;
+    getRows().forEach((r) => r.classList.remove('is-active'));
+    li.classList.add('is-active');
+    activeItem = {
+      title: li.dataset.title || '',
+      status: li.dataset.status || '',
+      meta: li.dataset.meta || '',
+      price: li.dataset.price || '',
+      story: li.dataset.story || '',
+      img: li.dataset.img || ''
+    };
+    if (pImg) { pImg.src = activeItem.img; pImg.alt = activeItem.title; }
+    if (pTitle) pTitle.textContent = activeItem.title;
+    if (pMeta) pMeta.textContent = activeItem.meta;
+    if (pPrice) {
+      pPrice.textContent = activeItem.price;
+      pPrice.hidden = !activeItem.price;
+    }
+    if (pStory) pStory.textContent = activeItem.story;
+    if (pStatus) pStatus.textContent = activeItem.status;
+  }
+
+  peekList?.addEventListener('mouseover', (e) => {
+    const li = e.target.closest('li');
+    if (li && peekList.contains(li)) selectPeekRow(li);
+  });
+  peekList?.addEventListener('focusin', (e) => {
+    const li = e.target.closest('li');
+    if (li && peekList.contains(li)) selectPeekRow(li);
+  });
+  peekList?.addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (li && peekList.contains(li)) selectPeekRow(li);
+  });
+
+  function applyCategoryFilter(cat) {
+    activeCat = cat || 'all';
+    let first = null;
+    getRows().forEach((li) => {
+      const show = activeCat === 'all' || li.dataset.cat === activeCat;
+      li.style.display = show ? '' : 'none';
+      if (show && !first) first = li;
+    });
+    if (first) selectPeekRow(first);
+  }
+
+  document.querySelectorAll('.v4-filter').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.v4-filter').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyCategoryFilter(btn.dataset.cat);
+    });
+  });
+
+  function buildPeekRowElement(art, isActive) {
+    const li = document.createElement('li');
+    li.tabIndex = 0;
+    if (isActive) li.className = 'is-active';
+    li.dataset.cat = art.category || 'oil';
+    li.dataset.title = art.title || '';
+    li.dataset.status = art.status || 'Available';
+    li.dataset.meta = art.metaLine || [art.mediumFull, art.dimensions, art.year].filter(Boolean).join(' · ');
+    li.dataset.price = art.price || '';
+    li.dataset.story = art.story || '';
+    li.dataset.img = art.imageUrl || '';
+
+    const left = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = art.title || '';
+    const sub = document.createElement('span');
+    sub.textContent = [art.mediumShort || art.mediumFull, art.dimensions].filter(Boolean).join(' · ');
+    left.append(strong, sub);
+
+    const badge = document.createElement('em');
+    badge.textContent = art.badgeShort || art.status || '';
+
+    li.append(left, badge);
+    return li;
+  }
+
+  async function loadLiveCatalogue() {
+    try {
+      const res = await fetch('/api/artworks');
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data.artworks) ? data.artworks : [];
+      if (!list.length) return;
+
+      // Update Hero Liquid Plates from artworks flagged featuredHero (fallback top 3)
+      const heroWorks = list.filter((a) => a.featuredHero).slice(0, 3);
+      const plates = heroWorks.length ? heroWorks : list.slice(0, 3);
+      const numerals = ['I', 'II', 'III'];
+      if (stageSwitcher && plates.length) {
+        stageSwitcher.innerHTML = '';
+        plates.forEach((art, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'v4-plate-btn' + (idx === 0 ? ' active' : '');
+          btn.textContent = numerals[idx] || String(idx + 1);
+          btn.dataset.src = art.imageUrl;
+          btn.dataset.title = art.title;
+          btn.dataset.label = `Featured Plate ${numerals[idx] || idx + 1} — ${art.mediumShort || art.mediumFull || 'Studio Work'}`;
+          stageSwitcher.appendChild(btn);
+        });
+        selectHeroPlate(stageSwitcher.querySelector('.v4-plate-btn'));
+      }
+
+      // Rebuild Darkroom Hover-Peek Archive
+      if (peekList) {
+        peekList.innerHTML = '';
+        list.forEach((art, idx) => peekList.appendChild(buildPeekRowElement(art, idx === 0)));
+        if (filterAllBtn) filterAllBtn.textContent = `All (${list.length})`;
+        preloadRowImages();
+        applyCategoryFilter(activeCat);
+      }
+    } catch {
+      // Static fallback works remain interactive if backend server is offline
+    }
+  }
+  loadLiveCatalogue();
+
+  function jumpToInquiryWithPiece(title) {
+    document.querySelectorAll('.v4-pill').forEach((pill) => {
+      const isAcquire = pill.dataset.type === 'Acquire Original / Print';
+      pill.classList.toggle('active', isAcquire);
+      if (isAcquire) document.getElementById('v4-type').value = pill.dataset.type;
+    });
+    const subj = document.getElementById('v4-subject');
+    const msg = document.getElementById('v4-msg');
+    if (subj) subj.value = 'Inquiry: ' + title;
+    if (msg && !msg.value.trim()) msg.value = 'Hello, I would love availability and pricing details for "' + title + '".';
+    document.getElementById('commission')?.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(() => document.getElementById('v4-name')?.focus(), 550);
+  }
+
+  document.getElementById('v4-inquire-piece')?.addEventListener('click', () => jumpToInquiryWithPiece(activeItem.title));
+
+  // Modal lightbox
+  const modal = document.getElementById('v4-modal');
+  const modalBg = document.getElementById('v4-modal-bg');
+  const modalX = document.getElementById('v4-modal-x');
+
+  function openModal() {
+    if (!modal) return;
+    document.getElementById('v4-m-img').src = activeItem.img;
+    document.getElementById('v4-m-img').alt = activeItem.title;
+    document.getElementById('v4-m-status').textContent = activeItem.status;
+    document.getElementById('v4-modal-title').textContent = activeItem.title;
+    document.getElementById('v4-m-meta').textContent = activeItem.meta;
+    document.getElementById('v4-m-story').textContent = activeItem.story;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    modalX?.focus();
+  }
+  function closeModal() {
+    if (!modal) return;
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  document.getElementById('v4-open-modal-btn')?.addEventListener('click', openModal);
+  document.getElementById('v4-preview-open')?.addEventListener('click', openModal);
+  modalX?.addEventListener('click', closeModal);
+  modalBg?.addEventListener('click', closeModal);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
+  document.getElementById('v4-m-inquire')?.addEventListener('click', () => {
+    closeModal();
+    jumpToInquiryWithPiece(activeItem.title);
+  });
+
+  /* 7. Contact Form, Copy Email & Inquiry Pills */
+  const copyBtn = document.getElementById('v4-copy-email');
+  if (copyBtn && navigator.clipboard) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('Garima03835@gmail.com').then(() => {
+        copyBtn.textContent = 'Copied';
+        setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000);
+      });
+    });
+  }
+
+  document.querySelectorAll('.v4-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.v4-pill').forEach((p) => p.classList.remove('active'));
+      pill.classList.add('active');
+      document.getElementById('v4-type').value = pill.dataset.type || '';
+    });
+  });
+
+  const form = document.getElementById('v4-form');
+  const statusRow = document.getElementById('v4-status-row');
+  const statusEl = document.getElementById('v4-status');
+  const mailtoBtn = document.getElementById('v4-mailto-btn');
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let ok = true;
+      [['v4-name', 'v4-name-err', false], ['v4-email', 'v4-email-err', true], ['v4-subject', 'v4-subject-err', false], ['v4-msg', 'v4-msg-err', false]].forEach(([id, errId, isMail]) => {
+        const el = document.getElementById(id);
+        const er = document.getElementById(errId);
+        const v = el.value.trim();
+        const bad = !v || (isMail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+        el.setAttribute('aria-invalid', String(bad));
+        er.hidden = !bad;
+        if (bad) ok = false;
+      });
+
+      if (!ok) {
+        statusRow.hidden = false;
+        statusEl.textContent = 'Please check the highlighted fields above.';
+        statusEl.style.color = '#e05858';
+        mailtoBtn.hidden = true;
+        return;
+      }
+
+      const typeVal = document.getElementById('v4-type').value;
+      const nameVal = document.getElementById('v4-name').value.trim();
+      const emailVal = document.getElementById('v4-email').value.trim();
+      const subjVal = document.getElementById('v4-subject').value.trim();
+      const msgVal = document.getElementById('v4-msg').value.trim();
+      const endpoint = form.getAttribute('data-endpoint');
+      const mailUrl = 'mailto:Garima03835@gmail.com?subject=' + encodeURIComponent('[' + typeVal + '] ' + subjVal) +
+        '&body=' + encodeURIComponent('Inquiry Type: ' + typeVal + '\nFrom: ' + nameVal + ' (' + emailVal + ')\n\n' + msgVal);
+
+      if (endpoint) {
+        statusRow.hidden = false;
+        statusEl.textContent = 'Sending studio inquiry…';
+        statusEl.style.color = '#c9a45a';
+        mailtoBtn.href = mailUrl;
+        mailtoBtn.hidden = true;
+        try {
+          const r = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ inquiryType: typeVal, name: nameVal, email: emailVal, subject: subjVal, message: msgVal })
+          });
+          const data = await r.json().catch(() => ({}));
+          if (!r.ok) throw new Error(data.error || 'Failed');
+          statusEl.textContent = data.message || "Inquiry sent! Garima will reply within 24 hours.";
+          statusEl.style.color = '#c9a45a';
+          mailtoBtn.hidden = false;
+          form.reset();
+        } catch {
+          statusEl.textContent = 'Opening your email app with your inquiry pre-filled…';
+          statusEl.style.color = '#c9a45a';
+          mailtoBtn.hidden = false;
+          window.location.href = mailUrl;
+        }
+      } else {
+        statusRow.hidden = false;
+        statusEl.textContent = 'Opening your email app with your inquiry pre-filled…';
+        statusEl.style.color = '#c9a45a';
+        mailtoBtn.href = mailUrl;
+        mailtoBtn.hidden = false;
+        window.location.href = mailUrl;
+      }
+    });
+  }
+})();

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aetheria Noir — Variant III: Deep Noir, Gallery Crimson &amp; White Wall</title>
+<meta name="description" content="Variant III: Bold contemporary gallery showcase in black, gallery crimson, and daylight plaster with kinetic variable typography.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%230a0a0a' stroke='%23d91e36' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='13' fill='%23efefef'%3EAN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="variants/variant-3.css">
+</head>
+<body>
+
+<canvas id="v3-mist-canvas" aria-hidden="true"></canvas>
+
+<header class="v3-nav">
+  <div class="v3-wrap v3-nav-bar">
+    <a class="v3-logo" href="#hero">
+      <span class="v3-mark" aria-hidden="true"></span>
+      <span>Aetheria Noir</span>
+    </a>
+    <nav class="v3-links" aria-label="Main">
+      <a href="#white-wall">Exhibition</a>
+      <a href="#type-pass">Practice</a>
+      <a href="#story">Process</a>
+      <a href="#praise">Collectors</a>
+      <a href="#inquire">Commission</a>
+    </nav>
+    <a class="v3-btn v3-btn--primary" href="#inquire">Commission a Work</a>
+    <button class="v3-menu-btn" id="v3-menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
+  </div>
+</header>
+
+<div class="v3-mobile-nav" id="v3-mobile-nav" hidden>
+  <nav aria-label="Mobile">
+    <a href="#white-wall">Exhibition</a>
+    <a href="#type-pass">Practice</a>
+    <a href="#story">Process</a>
+    <a href="#praise">Collectors</a>
+    <a href="#inquire">Commission</a>
+  </nav>
+</div>
+
+<main>
+  <!-- ============ REIMAGINED HERO: KINETIC VARIABLE TYPE + STUDIO FILM FRAME ============ -->
+  <section class="v3-hero" id="hero">
+    <div class="v3-wrap v3-hero-inner">
+      <div class="v3-hero-top">
+        <p class="v3-kicker">Solo Exhibition &amp; Private Studio &mdash; Vol. IV</p>
+        <h1 class="v3-h1" id="v3-kinetic-h1">
+          Paintings &amp; digital worlds built for <span class="v3-live-word" id="v3-live-word">shadow.</span>
+        </h1>
+      </div>
+
+      <div class="v3-hero-foot">
+        <div class="v3-hero-col">
+          <p class="v3-lead">Twelve years exploring the edge between deep nocturnal oils and digital illumination. Original works for private collectors, galleries, and architectural commissions.</p>
+          <div class="v3-btn-row">
+            <a class="v3-btn v3-btn--primary" href="#white-wall">Enter Exhibition &rarr;</a>
+            <a class="v3-btn v3-btn--ghost" href="#inquire">Request Commission</a>
+          </div>
+          <dl class="v3-stats">
+            <div><dt>Works</dt><dd>150+</dd></div>
+            <div><dt>Shows</dt><dd>42</dd></div>
+            <div><dt>Practice</dt><dd>12 Yrs</dd></div>
+          </dl>
+        </div>
+
+        <div class="v3-cinema-box">
+          <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=960&h=600&fit=crop&auto=format&q=85" alt="Echoes of Neon canvas detail">
+          <div class="v3-cinema-tag">
+            <span>Studio Plate 01</span>
+            <strong>Echoes of Neon &middot; Oil &amp; Digital</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE TICKER (WITH PAUSE CONTROL) ============ -->
+  <div class="v3-marquee-band" aria-label="Studio mediums and exhibitions">
+    <div class="v3-marquee-track" id="v3-marquee">
+      <span>Oil on Belgian Linen</span><i>&bull;</i>
+      <span>Digital Synthesis</span><i>&bull;</i>
+      <span>Cold Wax Glazing</span><i>&bull;</i>
+      <span>Museum Archival Gicl&eacute;e</span><i>&bull;</i>
+      <span>Architectural Commissions</span><i>&bull;</i>
+      <span>Private Exhibitions</span><i>&bull;</i>
+      <span>Oil on Belgian Linen</span><i>&bull;</i>
+      <span>Digital Synthesis</span><i>&bull;</i>
+      <span>Cold Wax Glazing</span><i>&bull;</i>
+      <span>Museum Archival Gicl&eacute;e</span><i>&bull;</i>
+      <span>Architectural Commissions</span><i>&bull;</i>
+      <span>Private Exhibitions</span>
+    </div>
+    <button type="button" class="v3-marquee-pause" id="v3-marquee-pause" aria-pressed="false" aria-label="Pause ticker">Pause</button>
+  </div>
+
+  <!-- ============ STARK WHITE-WALL GALLERY EXHIBITION (INVERTED DAYLIGHT ROOM) ============ -->
+  <section class="v3-white-wall" id="white-wall">
+    <div class="v3-wrap">
+      <div class="v3-wall-head">
+        <div>
+          <p class="v3-eyebrow v3-eyebrow--dark">Daylight Viewing Room</p>
+          <h2 class="v3-h2 v3-h2--dark">Selected Works on Plaster</h2>
+        </div>
+        <div class="v3-wall-filters" role="group" aria-label="Filter paintings">
+          <button type="button" class="v3-wfilter active" data-cat="all">All (6)</button>
+          <button type="button" class="v3-wfilter" data-cat="oil">Oil &amp; Mixed</button>
+          <button type="button" class="v3-wfilter" data-cat="digital">Digital</button>
+        </div>
+      </div>
+
+      <div class="v3-wall-grid">
+        <article class="v3-frame-card" data-cat="oil"
+          data-title="Midnight Cathedral" data-med="Oil &amp; Cold Wax on Belgian Linen" data-size="140 &times; 180 cm" data-year="2024" data-status="Original Available"
+          data-story="Fourteen translucent glazes built over seven weeks so deep blues and blacks breathe as evening enters the room.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1549490349-8643362247b5?w=720&h=880&fit=crop&auto=format&q=85" alt="Midnight Cathedral"></div>
+            <div class="v3-placard">
+              <div><strong>Midnight Cathedral</strong><span>Oil on Linen &middot; 140 &times; 180 cm</span></div>
+              <em>Original</em>
+            </div>
+          </button>
+        </article>
+
+        <article class="v3-frame-card" data-cat="digital"
+          data-title="Fractured Dusk" data-med="Digital Painting &middot; Archival Gicl&eacute;e" data-size="80 &times; 100 cm" data-year="2023" data-status="Edition 7 / 20"
+          data-story="Vivid crimson, ochre, and deep indigo pigment planes trailing across unbleached cotton rag.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=720&h=880&fit=crop&auto=format&q=85" alt="Fractured Dusk"></div>
+            <div class="v3-placard">
+              <div><strong>Fractured Dusk</strong><span>Digital &middot; 80 &times; 100 cm</span></div>
+              <em>Edition 7/20</em>
+            </div>
+          </button>
+        </article>
+
+        <article class="v3-frame-card" data-cat="oil"
+          data-title="The Last Garden" data-med="Oil on Raw Canvas" data-size="150 &times; 190 cm" data-year="2023" data-status="Prints Available"
+          data-story="Botanical forms emerging out of soot black and raw umber, sculpted entirely with palette knives.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=720&h=880&fit=crop&auto=format&q=85" alt="The Last Garden"></div>
+            <div class="v3-placard">
+              <div><strong>The Last Garden</strong><span>Oil on Canvas &middot; 150 &times; 190 cm</span></div>
+              <em>Print Run</em>
+            </div>
+          </button>
+        </article>
+
+        <article class="v3-frame-card" data-cat="digital"
+          data-title="Neural Bloom" data-med="Hand-Overpainted Digital" data-size="100 &times; 125 cm" data-year="2024" data-status="Edition 2 / 10"
+          data-story="Charcoal expressive portrait overlaid onto generative warm light studies.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=720&h=880&fit=crop&auto=format&q=85" alt="Neural Bloom"></div>
+            <div class="v3-placard">
+              <div><strong>Neural Bloom</strong><span>Digital &middot; 100 &times; 125 cm</span></div>
+              <em>Edition 2/10</em>
+            </div>
+          </button>
+        </article>
+
+        <article class="v3-frame-card" data-cat="oil"
+          data-title="Submerged Light" data-med="Mixed Media on Panel" data-size="110 &times; 140 cm" data-year="2023" data-status="Original Available"
+          data-story="Torn archival print and raw gesso gouged to uncover warm underpainting.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=720&h=880&fit=crop&auto=format&q=85" alt="Submerged Light"></div>
+            <div class="v3-placard">
+              <div><strong>Submerged Light</strong><span>Mixed Media &middot; 110 &times; 140 cm</span></div>
+              <em>Original</em>
+            </div>
+          </button>
+        </article>
+
+        <article class="v3-frame-card" data-cat="digital"
+          data-title="Signal Decay" data-med="Shader Study &amp; Charcoal" data-size="95 &times; 120 cm" data-year="2022" data-status="Edition 1 / 5"
+          data-story="Deep forest shadow study trapped mid-transition between digital noise and classical pigment.">
+          <button type="button" class="v3-frame-trigger">
+            <div class="v3-mat"><img src="https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=720&h=880&fit=crop&auto=format&q=85" alt="Signal Decay"></div>
+            <div class="v3-placard">
+              <div><strong>Signal Decay</strong><span>Digital &middot; 95 &times; 120 cm</span></div>
+              <em>Edition 1/5</em>
+            </div>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GIANT-TYPE-PASS STATEMENT BREAK ============ -->
+  <section class="v3-type-pass" id="type-pass">
+    <div class="v3-wrap">
+      <div class="v3-pass-text" id="v3-pass-text">LIGHT FROM SHADOW</div>
+      <div class="v3-pass-about">
+        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=520&h=640&fit=crop&auto=format&q=80" alt="Portrait of the artist">
+        <div>
+          <h3>About the Artist</h3>
+          <p>I work across heavy oil glazing and contemporary digital synthesis, searching for the exact threshold where deep black surrenders to crimson, ochre, and ember. Every finished piece is meant to anchor a quiet room.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4-STEP STUDIO PROCESS ============ -->
+  <section class="v3-story" id="story">
+    <div class="v3-wrap">
+      <p class="v3-eyebrow">Studio Process</p>
+      <h2 class="v3-h2">Four movements per work</h2>
+      <div class="v3-steps-grid">
+        <article class="v3-step">
+          <img src="assets/art/nocturnal-rain.jpg" alt="Night rain study">
+          <span>01 &middot; Observation</span>
+          <h3>Nocturnal Walks</h3>
+          <p>Collecting reflections on wet cobblestones after midnight until a composition emerges.</p>
+        </article>
+        <article class="v3-step">
+          <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=540&h=400&fit=crop&auto=format&q=85" alt="Rough brushes and pigments">
+          <span>02 &middot; Sketch</span>
+          <h3>Charcoal Gesture</h3>
+          <p>Ten swift monochromatic studies in an hour to lock raw weight and contrast.</p>
+        </article>
+        <article class="v3-step">
+          <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=540&h=400&fit=crop&auto=format&q=85" alt="Color glazing tests">
+          <span>03 &middot; Glaze</span>
+          <h3>Pigment Layers</h3>
+          <p>Patient cold-wax and oil layers giving shadow true physical depth.</p>
+        </article>
+        <article class="v3-step">
+          <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=540&h=400&fit=crop&auto=format&q=85" alt="Final brushstroke">
+          <span>04 &middot; Finish</span>
+          <h3>The Single Spark</h3>
+          <p>One saturated crimson or ember edge to illuminate the surrounding dark.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLLECTOR PRAISE ============ -->
+  <section class="v3-praise" id="praise">
+    <div class="v3-wrap">
+      <p class="v3-eyebrow">Critical Praise</p>
+      <div class="v3-praise-grid">
+        <figure class="v3-praise-item">
+          <blockquote>&ldquo;The crimson underpainting and black glazes anchor our entire main viewing gallery.&rdquo;</blockquote>
+          <figcaption><strong>Marcus Webb</strong> &mdash; Lumina Space</figcaption>
+        </figure>
+        <figure class="v3-praise-item">
+          <blockquote>&ldquo;Every work demands stillness. Owning four originals changed how light feels in our home.&rdquo;</blockquote>
+          <figcaption><strong>Lena Karova</strong> &mdash; Private Collector</figcaption>
+        </figure>
+        <figure class="v3-praise-item">
+          <blockquote>&ldquo;Rare cohesion across physical linen and digital synthesis. Extraordinary craft.&rdquo;</blockquote>
+          <figcaption><strong>James Osei</strong> &mdash; Verve Architecture</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARMINE CONVERSION CONTACT ============ -->
+  <section class="v3-inquire" id="inquire">
+    <div class="v3-wrap v3-inquire-grid">
+      <div>
+        <p class="v3-eyebrow v3-eyebrow--light">Direct Studio Line</p>
+        <h2 class="v3-h2">Commission a work or acquire an edition.</h2>
+        <p class="v3-inquire-lead">Tell me the dimensions, setting, or piece you are drawn to. Replies go out within 24 hours with studio availability and crated shipping options.</p>
+        <a class="v3-mail-btn" href="mailto:hello@aetheria.example">hello@aetheria.example</a>
+      </div>
+
+      <div class="v3-form-box">
+        <form id="v3-form" action="mailto:hello@aetheria.example" method="post" enctype="text/plain" novalidate>
+          <div class="v3-f2">
+            <div class="v3-f">
+              <label for="v3-name">Name</label>
+              <input id="v3-name" type="text" autocomplete="name" required>
+              <span class="v3-err" id="v3-name-err" hidden>Enter your name.</span>
+            </div>
+            <div class="v3-f">
+              <label for="v3-email">Email</label>
+              <input id="v3-email" type="email" autocomplete="email" required>
+              <span class="v3-err" id="v3-email-err" hidden>Enter a valid email.</span>
+            </div>
+          </div>
+          <div class="v3-f">
+            <label for="v3-subject">Artwork / Commission Subject</label>
+            <input id="v3-subject" type="text" placeholder="e.g., Inquiry: Midnight Cathedral" required>
+            <span class="v3-err" id="v3-subject-err" hidden>Enter a subject.</span>
+          </div>
+          <div class="v3-f">
+            <label for="v3-msg">Message</label>
+            <textarea id="v3-msg" rows="4" placeholder="Share space dimensions, timeline, or piece inquiry..." required></textarea>
+            <span class="v3-err" id="v3-msg-err" hidden>Please write a message.</span>
+          </div>
+          <button type="submit" class="v3-btn v3-btn--primary v3-btn--full">Send Inquiry &rarr;</button>
+          <p class="v3-fstatus" id="v3-status" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Modal -->
+<div class="v3-modal" id="v3-modal" role="dialog" aria-modal="true" aria-labelledby="v3-m-title" hidden>
+  <div class="v3-modal-bg" id="v3-modal-bg"></div>
+  <div class="v3-modal-box">
+    <button type="button" class="v3-modal-x" id="v3-modal-x" aria-label="Close">&times;</button>
+    <div class="v3-modal-grid">
+      <img id="v3-m-img" src="" alt="">
+      <div>
+        <span class="v3-m-tag" id="v3-m-status"></span>
+        <h3 id="v3-m-title"></h3>
+        <p class="v3-m-specs" id="v3-m-specs"></p>
+        <p class="v3-m-story" id="v3-m-story"></p>
+        <button type="button" class="v3-btn v3-btn--primary v3-btn--full" id="v3-m-inquire">Inquire About This Piece &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="v3-footer">
+  <div class="v3-wrap v3-footer-bar">
+    <span>&copy; 2026 Aetheria Noir Studio</span>
+    <nav class="v3-variant-bar" aria-label="Design variants">
+      <a href="index.html">Original</a>
+      <a href="variant-1-gallery-obsidian.html">I &middot; Obsidian &amp; Gold</a>
+      <a href="variant-2-editorial-parchment.html">II &middot; Parchment &amp; Terracotta</a>
+      <a href="variant-3-crimson-cinema.html" aria-current="page">III &middot; Noir &amp; Crimson</a>
+    </nav>
+    <a href="#hero">Top &uarr;</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+<script src="variants/variant-3.js" defer></script>
+</body>
+</html>

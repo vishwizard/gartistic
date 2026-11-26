@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Vault — Garima Gupta Art Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0a08' stroke='%23c9a45a' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='serif' font-size='14' fill='%23c9a45a'%3EGG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="variants/dashboard.css">
+</head>
+<body>
+
+<!-- ==================== LOGIN GATE ==================== -->
+<section class="auth-screen" id="auth-view" hidden>
+  <div class="auth-card">
+    <div class="auth-header">
+      <div class="auth-avatar">
+        <img src="Garima.png" alt="Garima Gupta">
+      </div>
+      <p class="eyebrow">Private Artist Portal</p>
+      <h1>Garima Gupta <em>Studio</em></h1>
+      <p class="auth-sub">Sign in with your studio Login ID and Password to upload paintings, curate Hero plates, and review inquiries.</p>
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="login-id">Login ID</label>
+        <input id="login-id" name="loginId" type="text" autocomplete="username" placeholder="Enter your login ID" required>
+      </div>
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <div class="pass-wrap">
+          <input id="login-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" class="toggle-pass" id="toggle-pass" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <p class="form-error" id="login-err" hidden></p>
+      <button type="submit" class="btn btn--primary btn--full" id="login-submit">Enter Studio Vault &rarr;</button>
+    </form>
+
+    <div class="auth-footer">
+      <a href="/">&larr; Return to Public Gallery</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AUTHENTICATED DASHBOARD ==================== -->
+<div class="dash-app" id="dash-view" hidden>
+  <header class="dash-topbar">
+    <div class="dash-wrap dash-topbar-inner">
+      <div class="dash-brand">
+        <div class="mini-avatar"><img src="Garima.png" alt="Garima Gupta"></div>
+        <div>
+          <strong>Garima Gupta Studio</strong>
+          <span id="signed-in-label">Signed in</span>
+        </div>
+      </div>
+
+      <div class="dash-status-chips">
+        <span class="chip" id="db-chip">Checking database...</span>
+        <span class="chip" id="smtp-chip">Checking mail...</span>
+      </div>
+
+      <div class="dash-actions">
+        <a class="btn btn--outline btn--sm" href="/" target="_blank" rel="noopener">View Live Site &#8599;</a>
+        <button type="button" class="btn btn--outline btn--sm" id="open-creds-btn">Security</button>
+        <button type="button" class="btn btn--outline btn--sm" id="logout-btn">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-wrap dash-main">
+    <!-- KPI Strip -->
+    <section class="stats-grid" aria-label="Studio summary">
+      <div class="stat-card">
+        <span>Total Works</span>
+        <strong id="stat-total">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Oils &amp; Mixed / Digital</span>
+        <strong id="stat-split">0 / 0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Hero Liquid Stage</span>
+        <strong id="stat-hero">0 / 3</strong>
+      </div>
+      <div class="stat-card">
+        <span>Collector Inquiries</span>
+        <strong id="stat-inquiries">0</strong>
+      </div>
+    </section>
+
+    <!-- View Tabs -->
+    <div class="tabs-bar" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="artworks" role="tab" aria-selected="true">Artwork Catalogue</button>
+      <button type="button" class="tab-btn" data-tab="inquiries" role="tab" aria-selected="false">
+        Collector Inquiries <span class="tab-badge" id="inq-badge" hidden>0</span>
+      </button>
+    </div>
+
+    <!-- TAB 1: ARTWORK UPLOAD + CATALOGUE -->
+    <section class="tab-panel" id="panel-artworks">
+      <div class="studio-grid">
+        <!-- Upload / Edit Panel -->
+        <aside class="panel-card upload-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow" id="form-eyebrow">New Canvas / Edition</p>
+              <h2 id="form-heading">Upload Artwork</h2>
+            </div>
+            <button type="button" class="btn btn--outline btn--sm" id="cancel-edit-btn" hidden>Cancel Edit</button>
+          </div>
+
+          <form id="artwork-form" novalidate>
+            <input type="hidden" id="edit-id" value="">
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Select or drop artwork image">
+              <input id="art-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+              <div class="dropzone-empty" id="dropzone-empty">
+                <span class="dz-icon">&#43;</span>
+                <strong>Drop painting image here or click to browse</strong>
+                <small>PNG, JPG, WEBP or GIF &middot; up to 15 MB</small>
+              </div>
+              <div class="dropzone-preview" id="dropzone-preview" hidden>
+                <img id="preview-thumb" src="" alt="Preview">
+                <div class="preview-info">
+                  <strong id="preview-filename">Selected image</strong>
+                  <span>Click or drop another image to replace</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="art-url">Or paste an external image URL <small>(optional if uploading a file)</small></label>
+              <input id="art-url" type="url" placeholder="https://...">
+            </div>
+
+            <div class="field">
+              <label for="art-title">Artwork Title *</label>
+              <input id="art-title" type="text" placeholder="e.g., Monsoon Courtyard" required>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="art-cat">Collection Filter *</label>
+                <select id="art-cat">
+                  <option value="oil">Oils &amp; Mixed Media</option>
+                  <option value="digital">Digital Editions</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="art-year">Year</label>
+                <input id="art-year" type="text" value="2026" placeholder="2026">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="art-medium">Medium &amp; Surface</label>
+                <input id="art-medium" type="text" placeholder="Oil &amp; Cold Wax on Linen">
+              </div>
+              <div class="field">
+                <label for="art-dims">Dimensions</label>
+                <input id="art-dims" type="text" placeholder="120 × 150 cm">
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="art-status">Availability Status</label>
+                <select id="art-status">
+                  <option value="Original Available">Original Available</option>
+                  <option value="Prints Available">Prints Available</option>
+                  <option value="Edition 1 / 10">Edition 1 / 10</option>
+                  <option value="Limited Edition">Limited Edition</option>
+                  <option value="Sold — Private Collection">Sold &mdash; Private Collection</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="art-price">Price Note <small>(optional)</small></label>
+                <input id="art-price" type="text" placeholder="Upon Request">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="art-story">Artist Story / Curatorial Note</label>
+              <textarea id="art-story" rows="3" placeholder="Inspiration, pigments used, studio lighting notes..."></textarea>
+            </div>
+
+            <div class="toggles-row">
+              <label class="toggle-item">
+                <input type="checkbox" id="art-hero">
+                <span>Feature in Hero Stage (Plates I&ndash;III)</span>
+              </label>
+              <label class="toggle-item">
+                <input type="checkbox" id="art-visible" checked>
+                <span>Visible on Website</span>
+              </label>
+            </div>
+
+            <p class="form-msg" id="art-form-msg" hidden></p>
+            <button type="submit" class="btn btn--primary btn--full" id="art-submit-btn">Upload to Gallery &rarr;</button>
+          </form>
+        </aside>
+
+        <!-- Catalogue Grid -->
+        <div class="panel-card catalogue-panel">
+          <div class="catalogue-head">
+            <div>
+              <p class="eyebrow">Live Collection</p>
+              <h2>Displayed Artworks</h2>
+            </div>
+            <div class="catalogue-tools">
+              <input id="search-art" type="search" placeholder="Search title...">
+              <div class="pill-filters" id="admin-filters">
+                <button type="button" class="pill active" data-filter="all">All</button>
+                <button type="button" class="pill" data-filter="oil">Oils &amp; Mixed</button>
+                <button type="button" class="pill" data-filter="digital">Digital</button>
+                <button type="button" class="pill" data-filter="hero">Hero Stage</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="art-list" id="admin-art-list"></div>
+          <p class="empty-note" id="admin-art-empty" hidden>No artworks match the current filter.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INQUIRIES INBOX -->
+    <section class="tab-panel" id="panel-inquiries" hidden>
+      <div class="panel-card">
+        <div class="catalogue-head">
+          <div>
+            <p class="eyebrow">Direct Studio Inbox</p>
+            <h2>Collector &amp; Commission Inquiries</h2>
+          </div>
+          <div class="pill-filters" id="inq-filters">
+            <button type="button" class="pill active" data-status="all">All</button>
+            <button type="button" class="pill" data-status="new">New</button>
+            <button type="button" class="pill" data-status="replied">Replied</button>
+            <button type="button" class="pill" data-status="archived">Archived</button>
+          </div>
+        </div>
+
+        <div class="inq-list" id="inq-list"></div>
+        <p class="empty-note" id="inq-empty" hidden>No inquiries recorded yet. Submissions from the contact form on the portfolio appear here automatically.</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- ==================== CREDENTIALS MODAL ==================== -->
+<div class="modal" id="creds-modal" role="dialog" aria-modal="true" aria-labelledby="creds-title" hidden>
+  <div class="modal-bg" id="creds-bg"></div>
+  <div class="modal-panel">
+    <button type="button" class="modal-x" id="creds-close" aria-label="Close">&times;</button>
+    <p class="eyebrow">Studio Access Control</p>
+    <h3 id="creds-title">Update Login ID &amp; Password</h3>
+    <p class="modal-sub">Changes take effect immediately and persist in your database.</p>
+
+    <form id="creds-form" novalidate>
+      <div class="field">
+        <label for="cred-current">Current Password *</label>
+        <input id="cred-current" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="field">
+        <label for="cred-login">New Login ID <small>(leave blank to keep existing)</small></label>
+        <input id="cred-login" type="text" autocomplete="username" placeholder="garima">
+      </div>
+      <div class="field">
+        <label for="cred-newpass">New Password <small>(min 8 characters, optional)</small></label>
+        <input id="cred-newpass" type="password" autocomplete="new-password" placeholder="Enter new strong password">
+      </div>
+      <p class="form-msg" id="creds-msg" hidden></p>
+      <button type="submit" class="btn btn--primary btn--full">Save Credentials</button>
+    </form>
+  </div>
+</div>
+
+<script src="variants/dashboard.js" defer></script>
+</body>
+</html>
