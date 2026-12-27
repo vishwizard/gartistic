@@ -6,6 +6,6 @@ data/
 .vercel/
 .taste-skill/
 .agents/
-assets/
+/assets/
 *.zip
 *.log
