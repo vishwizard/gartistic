@@ -26,11 +26,11 @@
       <a href="#archive">Archive</a>
       <a href="#chapters">Evolution</a>
       <a href="#praise">Collectors</a>
-      <a href="#commission">Commission</a>
+      <a href="#contact">Contact</a>
     </nav>
     <div class="v4-nav-actions">
       <a class="v4-btn v4-btn--outline v4-btn--sm" href="dashboard.html">Studio Login</a>
-      <a class="v4-btn v4-btn--primary" href="#commission">Commission Work</a>
+      <a class="v4-btn v4-btn--primary" href="#contact">Contact</a>
       <button class="v4-menu-btn" id="v4-menu-btn" type="button" aria-label="Menu" aria-expanded="false">Menu</button>
     </div>
   </div>
@@ -42,9 +42,9 @@
     <a href="#archive">Archive</a>
     <a href="#chapters">Evolution</a>
     <a href="#praise">Collectors</a>
-    <a href="#commission">Commission</a>
+    <a href="#contact">Contact</a>
     <a href="dashboard.html">Studio Login</a>
-    <a href="#commission" class="v4-btn v4-btn--primary">Commission Work</a>
+    <a href="#contact" class="v4-btn v4-btn--primary">Contact</a>
   </nav>
 </div>
 
@@ -59,7 +59,7 @@
         <div class="v4-hero-meta">
           <div><span>Artist</span><strong>Garima Gupta</strong></div>
           <div><span>Mediums</span><strong>Acrylics, Oils &amp; Fine Ink</strong></div>
-          <div><span>Availability</span><strong>Originals &middot; Custom Commissions</strong></div>
+          <div><span>Availability</span><strong>Originals &amp; Prints Available</strong></div>
         </div>
       </div>
 
@@ -90,7 +90,7 @@
         </div>
         <div class="v4-hero-cta-box">
           <a class="v4-btn v4-btn--primary v4-btn--lg" href="#archive">Explore Archive &rarr;</a>
-          <a class="v4-btn v4-btn--outline v4-btn--lg" href="#commission">Request Private Viewing</a>
+          <a class="v4-btn v4-btn--outline v4-btn--lg" href="#contact">Get in Touch</a>
         </div>
       </div>
     </div>
@@ -115,7 +115,7 @@
             <span>Acrylic &amp; Oil on Canvas</span>
             <span>Expressive Graphite</span>
             <span>Architectural Pen &amp; Ink</span>
-            <span>Sacred &amp; Custom Commissions</span>
+            <span>Originals &amp; Fine Prints</span>
           </div>
         </div>
       </div>
@@ -204,7 +204,7 @@
             <em>Print Run</em>
           </li>
           <li tabindex="0" data-cat="oil"
-            data-title="Saffron Sanctity" data-status="Commission Study" data-meta="Figurative Oil &amp; Acrylic on Canvas &middot; 95 &times; 140 cm &middot; 2024"
+            data-title="Saffron Sanctity" data-status="Original Study" data-meta="Figurative Oil &amp; Acrylic on Canvas &middot; 95 &times; 140 cm &middot; 2024"
             data-story="Enthroned figurative portrait studying heavy luminous saffron folds, carved gilt relief, and deep carmine velvet drapery."
             data-img="assets/art/works/saffron-sanctity.jpg">
             <div><strong>Saffron Sanctity</strong><span>Oil &amp; Gold Accent &middot; 95 &times; 140 cm</span></div>
@@ -345,18 +345,13 @@
     </div>
   </section>
 
-  <!-- ============ 6. COMMISSION & CONTACT CONVERSION ============ -->
-  <section class="v4-contact" id="commission">
+  <!-- ============ 6. SIMPLE CONTACT ============ -->
+  <section class="v4-contact" id="contact">
     <div class="v4-wrap v4-contact-grid">
       <div>
-        <p class="v4-eyebrow">05 &middot; Studio Inquiries</p>
-        <h2 class="v4-h2">Acquire an original or commission a bespoke work.</h2>
-        <p class="v4-contact-lead">Studio visits, architectural commissions, and private acquisitions are handled directly. Every inquiry receives a personal reply within 24 hours.</p>
-
-        <div class="v4-status-pill">
-          <span class="v4-pulse" aria-hidden="true"></span>
-          <span>Accepting winter commissions &middot; Worldwide crated shipping</span>
-        </div>
+        <p class="v4-eyebrow">05 &middot; Contact</p>
+        <h2 class="v4-h2">Get in touch.</h2>
+        <p class="v4-contact-lead">Interested in a painting or have a question about a piece in the collection? Send a message directly below.</p>
 
         <div class="v4-direct">
           <a href="mailto:Garima03835@gmail.com">Garima03835@gmail.com</a>
@@ -366,13 +361,6 @@
 
       <div class="v4-form-card v4-spotlight">
         <form id="v4-form" action="mailto:Garima03835@gmail.com" method="post" enctype="text/plain" data-endpoint="/api/inquiries" novalidate>
-          <div class="v4-pills" role="radiogroup" aria-label="Inquiry focus">
-            <button type="button" class="v4-pill active" data-type="Custom Commission">Commission</button>
-            <button type="button" class="v4-pill" data-type="Acquire Original / Print">Acquire Work</button>
-            <button type="button" class="v4-pill" data-type="Exhibition / Press">Exhibition</button>
-          </div>
-          <input type="hidden" id="v4-type" value="Custom Commission">
-
           <div class="v4-field-row">
             <div class="v4-field">
               <label for="v4-name">Full Name</label>
@@ -387,18 +375,18 @@
           </div>
 
           <div class="v4-field">
-            <label for="v4-subject">Artwork or Subject</label>
-            <input id="v4-subject" type="text" placeholder="e.g., Inquiry: Tandav of Devotion or Custom Size" required>
+            <label for="v4-subject">Subject</label>
+            <input id="v4-subject" type="text" placeholder="e.g., Inquiry: Tandav of Devotion" required>
             <span class="v4-err" id="v4-subject-err" hidden>Please enter a subject.</span>
           </div>
 
           <div class="v4-field">
             <label for="v4-msg">Message</label>
-            <textarea id="v4-msg" rows="4" placeholder="Share preferred dimensions, room lighting, or acquisition details..." required></textarea>
+            <textarea id="v4-msg" rows="4" placeholder="Write your message..." required></textarea>
             <span class="v4-err" id="v4-msg-err" hidden>Please include a short message.</span>
           </div>
 
-          <button type="submit" class="v4-btn v4-btn--primary v4-btn--full">Send Studio Inquiry &rarr;</button>
+          <button type="submit" class="v4-btn v4-btn--primary v4-btn--full">Send Message &rarr;</button>
           <div class="v4-form-status-row" id="v4-status-row" hidden>
             <p class="v4-form-status" id="v4-status" role="status"></p>
             <a class="v4-btn v4-btn--outline v4-btn--sm" id="v4-mailto-btn" href="#" hidden>Open Email App</a>
@@ -421,7 +409,7 @@
         <h3 id="v4-modal-title"></h3>
         <p class="v4-m-meta" id="v4-m-meta"></p>
         <p id="v4-m-story"></p>
-        <button type="button" class="v4-btn v4-btn--primary v4-btn--full" id="v4-m-inquire">Inquire About This Piece &rarr;</button>
+        <button type="button" class="v4-btn v4-btn--primary v4-btn--full" id="v4-m-inquire">Contact About This Piece &rarr;</button>
       </div>
     </div>
   </div>
@@ -430,12 +418,7 @@
 <footer class="v4-footer">
   <div class="v4-wrap v4-footer-inner">
     <span>&copy; 2026 Garima Gupta Studio</span>
-    <nav class="v4-variant-bar" aria-label="Design variants">
-      <a href="index.html">Original</a>
-      <a href="variant-1-gallery-obsidian.html">I &middot; Obsidian &amp; Gold</a>
-      <a href="variant-2-editorial-parchment.html">II &middot; Parchment &amp; Terracotta</a>
-      <a href="variant-3-crimson-cinema.html">III &middot; Noir &amp; Crimson</a>
-      <a href="variant-4-obsidian-signature.html" aria-current="page">IV &middot; Obsidian Signature</a>
+    <nav class="v4-variant-bar" aria-label="Studio links">
       <a href="dashboard.html">Studio Dashboard</a>
     </nav>
     <a href="#hero">Back to top &uarr;</a>

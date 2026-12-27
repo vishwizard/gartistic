@@ -226,6 +226,33 @@
     }
   });
 
+  async function optimizeImageForUpload(file) {
+    if (!file || file.type === 'image/gif' || file.size <= 2.5 * 1024 * 1024) return file;
+    return new Promise((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const maxSide = 1920;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const w = Math.max(1, Math.round(img.width * scale));
+        const h = Math.max(1, Math.round(img.height * scale));
+        const c = document.createElement('canvas');
+        c.width = w;
+        c.height = h;
+        const ctx = c.getContext('2d');
+        if (!ctx) return resolve(file);
+        ctx.drawImage(img, 0, 0, w, h);
+        c.toBlob((blob) => {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
+        }, 'image/jpeg', 0.86);
+      };
+      img.onerror = () => { URL.revokeObjectURL(objUrl); resolve(file); };
+      img.src = objUrl;
+    });
+  }
+
   function resetArtForm() {
     editIdEl.value = '';
     artForm.reset();
@@ -261,8 +288,12 @@
     }
 
     const fd = new FormData();
-    if (pendingFile) fd.append('image', pendingFile);
-    else if (artUrlEl.value.trim()) fd.append('imageUrl', artUrlEl.value.trim());
+    if (pendingFile) {
+      const optimized = await optimizeImageForUpload(pendingFile);
+      fd.append('image', optimized, optimized.name || pendingFile.name || 'artwork.jpg');
+    } else if (artUrlEl.value.trim()) {
+      fd.append('imageUrl', artUrlEl.value.trim());
+    }
 
     fd.append('title', title);
     fd.append('category', artCatEl.value);

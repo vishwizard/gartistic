@@ -158,6 +158,15 @@ function createMailer() {
   });
 }
 
+const dbReady = db.initDb().catch((err) => {
+  console.error('[fatal] Database startup error:', err);
+});
+
+app.use('/api', async (_req, _res, next) => {
+  await dbReady;
+  next();
+});
+
 // ---------- Health ----------
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, artist: ARTIST_NAME, email: ARTIST_EMAIL, storage: db.getStatus() });
@@ -475,30 +484,13 @@ app.delete('/api/admin/inquiries/:id', requireAuth, async (req, res) => {
   }
 });
 
-// ---------- Safe Static Assets & Explicit HTML Pages ----------
-app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '1d' }));
-app.use('/variants', express.static(path.join(__dirname, 'variants'), { maxAge: '1h' }));
+// ---------- Safe Public Assets (Vercel CDN serves public/ in prod; Express serves locally) ----------
+const PUBLIC_DIR = path.join(__dirname, 'public');
+app.use(express.static(PUBLIC_DIR, { maxAge: '1h' }));
 
-app.get('/Garima.png', (_req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=86400');
-  res.sendFile(path.join(__dirname, 'Garima.png'));
-});
-app.get('/style.css', (_req, res) => res.sendFile(path.join(__dirname, 'style.css')));
-app.get('/main.js', (_req, res) => res.sendFile(path.join(__dirname, 'main.js')));
-
-app.get('/', (_req, res) => res.sendFile(path.join(__dirname, 'variant-4-obsidian-signature.html')));
-app.get(['/dashboard', '/dashboard.html'], (_req, res) => res.sendFile(path.join(__dirname, 'dashboard.html')));
-
-const PUBLIC_PAGES = [
-  'index.html',
-  'variant-1-gallery-obsidian.html',
-  'variant-2-editorial-parchment.html',
-  'variant-3-crimson-cinema.html',
-  'variant-4-obsidian-signature.html'
-];
-for (const page of PUBLIC_PAGES) {
-  app.get(`/${page}`, (_req, res) => res.sendFile(path.join(__dirname, page)));
-}
+app.get('/', (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'index.html')));
+app.get(['/dashboard', '/dashboard.html'], (_req, res) => res.sendFile(path.join(PUBLIC_DIR, 'dashboard.html')));
+app.get('/variant-4-obsidian-signature.html', (_req, res) => res.redirect(301, '/'));
 
 // Handle Multer errors cleanly as JSON
 app.use((err, _req, res, next) => {
@@ -513,17 +505,19 @@ app.use((err, _req, res, next) => {
 
 let httpServer = null;
 
-db.initDb()
-  .then(() => {
-    httpServer = app.listen(PORT, () => {
-      console.log(`[studio] Garima Gupta Studio running at http://localhost:${PORT}`);
-      console.log(`[studio] Dashboard available at http://localhost:${PORT}/dashboard.html`);
+if (require.main === module) {
+  dbReady
+    .then(() => {
+      httpServer = app.listen(PORT, () => {
+        console.log(`[studio] gartistic running at http://localhost:${PORT}`);
+        console.log(`[studio] Dashboard available at http://localhost:${PORT}/dashboard.html`);
+      });
+    })
+    .catch((err) => {
+      console.error('[fatal] Startup error:', err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('[fatal] Startup error:', err);
-    process.exit(1);
-  });
+}
 
 async function shutdown() {
   if (httpServer) httpServer.close();
@@ -532,3 +526,5 @@ async function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+
+module.exports = app;

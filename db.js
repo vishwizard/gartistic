@@ -1,10 +1,11 @@
 const fs = require('node:fs');
+const os = require('node:os');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const { MongoClient, GridFSBucket, ObjectId } = require('mongodb');
 const { Readable } = require('node:stream');
 
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = process.env.VERCEL ? path.join(os.tmpdir(), 'gartistic-data') : path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const LOCAL_DB_PATH = path.join(DATA_DIR, 'studio-db.json');
 
@@ -175,7 +176,7 @@ const DEFAULT_ARTWORKS = [
     mediumFull: 'Figurative Oil & Acrylic on Canvas',
     dimensions: '95 × 140 cm',
     year: '2024',
-    status: 'Commission Study',
+    status: 'Original Study',
     badgeShort: 'Studio Study',
     price: '',
     story: 'Enthroned figurative portrait studying heavy luminous saffron folds, carved gilt relief, and deep carmine velvet drapery.',
@@ -373,34 +374,40 @@ async function seedInitialArtworks() {
   }
 }
 
+let initPromise = null;
+
 async function initDb() {
-  const uri = (process.env.MONGODB_URI || '').trim();
-  const dbName = (process.env.MONGODB_DB_NAME || 'garima_art_studio').trim();
+  if (initPromise) return initPromise;
+  initPromise = (async () => {
+    const uri = (process.env.MONGODB_URI || '').trim();
+    const dbName = (process.env.MONGODB_DB_NAME || 'garima_art_studio').trim();
 
-  if (uri) {
-    try {
-      client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000 });
-      await client.connect();
-      mongoDb = client.db(dbName);
-      bucket = new GridFSBucket(mongoDb, { bucketName: 'artwork_images' });
-      await mongoDb.collection('users').createIndex({ loginId: 1 }, { unique: true });
-      await mongoDb.collection('artworks').createIndex({ sortOrder: 1, createdAt: -1 });
-      await mongoDb.collection('inquiries').createIndex({ createdAt: -1 });
-      mode = 'mongodb';
-      lastDbError = null;
-      console.log(`[db] Connected to MongoDB (${dbName}) with GridFS bucket "artwork_images"`);
-    } catch (err) {
-      lastDbError = err.message;
+    if (uri) {
+      try {
+        client = new MongoClient(uri, { serverSelectionTimeoutMS: 8000, maxPoolSize: 10 });
+        await client.connect();
+        mongoDb = client.db(dbName);
+        bucket = new GridFSBucket(mongoDb, { bucketName: 'artwork_images' });
+        await mongoDb.collection('users').createIndex({ loginId: 1 }, { unique: true });
+        await mongoDb.collection('artworks').createIndex({ sortOrder: 1, createdAt: -1 });
+        await mongoDb.collection('inquiries').createIndex({ createdAt: -1 });
+        mode = 'mongodb';
+        lastDbError = null;
+        console.log(`[db] Connected to MongoDB (${dbName}) with GridFS bucket "artwork_images"`);
+      } catch (err) {
+        lastDbError = err.message;
+        mode = 'local';
+        console.warn(`[db] MongoDB connection failed (${err.message}). Using local JSON store in ./data/studio-db.json`);
+      }
+    } else {
       mode = 'local';
-      console.warn(`[db] MongoDB connection failed (${err.message}). Using local JSON store in ./data/studio-db.json`);
+      console.log('[db] MONGODB_URI not set — running with local JSON store in ./data/studio-db.json');
     }
-  } else {
-    mode = 'local';
-    console.log('[db] MONGODB_URI not set — running with local JSON store in ./data/studio-db.json');
-  }
 
-  await seedAdminUser(process.env.ADMIN_LOGIN_ID, process.env.ADMIN_PASSWORD);
-  await seedInitialArtworks();
+    await seedAdminUser(process.env.ADMIN_LOGIN_ID, process.env.ADMIN_PASSWORD);
+    await seedInitialArtworks();
+  })();
+  return initPromise;
 }
 
 function getStatus() {

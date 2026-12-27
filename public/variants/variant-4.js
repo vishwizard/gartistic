@@ -439,16 +439,11 @@
   loadLiveCatalogue();
 
   function jumpToInquiryWithPiece(title) {
-    document.querySelectorAll('.v4-pill').forEach((pill) => {
-      const isAcquire = pill.dataset.type === 'Acquire Original / Print';
-      pill.classList.toggle('active', isAcquire);
-      if (isAcquire) document.getElementById('v4-type').value = pill.dataset.type;
-    });
     const subj = document.getElementById('v4-subject');
     const msg = document.getElementById('v4-msg');
     if (subj) subj.value = 'Inquiry: ' + title;
-    if (msg && !msg.value.trim()) msg.value = 'Hello, I would love availability and pricing details for "' + title + '".';
-    document.getElementById('commission')?.scrollIntoView({ behavior: 'smooth' });
+    if (msg && !msg.value.trim()) msg.value = 'Hello Garima, I would like to know more about "' + title + '".';
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
     setTimeout(() => document.getElementById('v4-name')?.focus(), 550);
   }
 
@@ -487,7 +482,7 @@
     jumpToInquiryWithPiece(activeItem.title);
   });
 
-  /* 7. Contact Form, Copy Email & Inquiry Pills */
+  /* 7. Simple Contact Form & Copy Email */
   const copyBtn = document.getElementById('v4-copy-email');
   if (copyBtn && navigator.clipboard) {
     copyBtn.addEventListener('click', () => {
@@ -497,14 +492,6 @@
       });
     });
   }
-
-  document.querySelectorAll('.v4-pill').forEach((pill) => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('.v4-pill').forEach((p) => p.classList.remove('active'));
-      pill.classList.add('active');
-      document.getElementById('v4-type').value = pill.dataset.type || '';
-    });
-  });
 
   const form = document.getElementById('v4-form');
   const statusRow = document.getElementById('v4-status-row');
@@ -533,18 +520,17 @@
         return;
       }
 
-      const typeVal = document.getElementById('v4-type').value;
       const nameVal = document.getElementById('v4-name').value.trim();
       const emailVal = document.getElementById('v4-email').value.trim();
       const subjVal = document.getElementById('v4-subject').value.trim();
       const msgVal = document.getElementById('v4-msg').value.trim();
       const endpoint = form.getAttribute('data-endpoint');
-      const mailUrl = 'mailto:Garima03835@gmail.com?subject=' + encodeURIComponent('[' + typeVal + '] ' + subjVal) +
-        '&body=' + encodeURIComponent('Inquiry Type: ' + typeVal + '\nFrom: ' + nameVal + ' (' + emailVal + ')\n\n' + msgVal);
+      const mailUrl = 'mailto:Garima03835@gmail.com?subject=' + encodeURIComponent(subjVal) +
+        '&body=' + encodeURIComponent('From: ' + nameVal + ' (' + emailVal + ')\n\n' + msgVal);
 
       if (endpoint) {
         statusRow.hidden = false;
-        statusEl.textContent = 'Sending studio inquiry…';
+        statusEl.textContent = 'Sending message…';
         statusEl.style.color = '#c9a45a';
         mailtoBtn.href = mailUrl;
         mailtoBtn.hidden = true;
@@ -552,23 +538,23 @@
           const r = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ inquiryType: typeVal, name: nameVal, email: emailVal, subject: subjVal, message: msgVal })
+            body: JSON.stringify({ inquiryType: 'Contact Message', name: nameVal, email: emailVal, subject: subjVal, message: msgVal })
           });
           const data = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(data.error || 'Failed');
-          statusEl.textContent = data.message || "Inquiry sent! Garima will reply within 24 hours.";
+          statusEl.textContent = data.message || "Message sent! Garima will reply soon.";
           statusEl.style.color = '#c9a45a';
           mailtoBtn.hidden = false;
           form.reset();
         } catch {
-          statusEl.textContent = 'Opening your email app with your inquiry pre-filled…';
+          statusEl.textContent = 'Opening your email app with your message pre-filled…';
           statusEl.style.color = '#c9a45a';
           mailtoBtn.hidden = false;
           window.location.href = mailUrl;
         }
       } else {
         statusRow.hidden = false;
-        statusEl.textContent = 'Opening your email app with your inquiry pre-filled…';
+        statusEl.textContent = 'Opening your email app with your message pre-filled…';
         statusEl.style.color = '#c9a45a';
         mailtoBtn.href = mailUrl;
         mailtoBtn.hidden = false;
