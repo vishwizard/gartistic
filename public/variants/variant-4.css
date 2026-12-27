@@ -297,9 +297,111 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .v4-preview-meta p { font-size: 14.5px; color: var(--muted); }
 .v4-preview-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
+.v4-mob-only { display: none; }
+.v4-mobile-carousel-wrap { display: none; }
+
 @media (max-width: 920px) {
-  .v4-peek-grid { grid-template-columns: 1fr; }
-  .v4-peek-preview { position: static; }
+  .v4-desk-only { display: none; }
+  .v4-mob-only { display: inline; }
+  .v4-peek-grid { display: none; }
+  .v4-mobile-carousel-wrap { display: block; }
+  .v4-archive { padding: 76px 0; overflow-x: clip; }
+  .v4-sec-head { margin-bottom: 28px; gap: 18px; }
+
+  .v4-carousel-track {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 4px 2px 14px;
+  }
+  .v4-carousel-track::-webkit-scrollbar { display: none; }
+
+  .v4-mcard {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .v4-mcard-frame {
+    position: relative;
+    aspect-ratio: 4 / 4.2;
+    overflow: hidden;
+    cursor: zoom-in;
+    background: #0a0806;
+  }
+  .v4-mcard-frame img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 30%;
+  }
+  .v4-mcard-body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    flex: 1;
+  }
+  .v4-mcard-meta {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .v4-mcard-body h3 {
+    font: 400 28px/1.1 var(--font-display);
+    margin-bottom: 6px;
+  }
+  .v4-mcard-story {
+    font-size: 13.5px;
+    color: var(--muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .v4-mcard-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .v4-mcard-actions .v4-btn {
+    flex: 1 1 auto;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+
+  .v4-carousel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .v4-car-count {
+    font: 500 13px/1 var(--font-body);
+    letter-spacing: .08em;
+    color: var(--accent);
+  }
+  .v4-car-nav { display: flex; gap: 10px; }
+  .v4-car-btn {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    display: grid; place-items: center;
+    font-size: 16px;
+    transition: border-color .2s, color .2s, background .2s;
+  }
+  .v4-car-btn:hover, .v4-car-btn:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .v4-car-btn:disabled { opacity: 0.35; cursor: default; }
 }
 
 /* ---------- 4. PINNED PHOTO-CHAPTERS SCROLL REVEAL ---------- */

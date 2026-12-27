@@ -346,6 +346,136 @@
     if (li && peekList.contains(li)) selectPeekRow(li);
   });
 
+  const carTrack = document.getElementById('v4-carousel-track');
+  const carCount = document.getElementById('v4-car-count');
+  const carPrev = document.getElementById('v4-car-prev');
+  const carNext = document.getElementById('v4-car-next');
+
+  function setActiveItemFromRow(li) {
+    if (!li) return;
+    activeItem = {
+      title: li.dataset.title || '',
+      status: li.dataset.status || '',
+      meta: li.dataset.meta || '',
+      price: li.dataset.price || '',
+      story: li.dataset.story || '',
+      img: li.dataset.img || ''
+    };
+  }
+
+  function updateCarouselStatus() {
+    if (!carTrack) return;
+    const cards = [...carTrack.querySelectorAll('.v4-mcard')];
+    if (!cards.length) {
+      if (carCount) carCount.textContent = '00 / 00';
+      if (carPrev) carPrev.disabled = true;
+      if (carNext) carNext.disabled = true;
+      return;
+    }
+    const trackRect = carTrack.getBoundingClientRect();
+    const center = trackRect.left + trackRect.width * 0.42;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    cards.forEach((card, idx) => {
+      const r = card.getBoundingClientRect();
+      const d = Math.abs(r.left + r.width / 2 - center);
+      if (d < bestDist) { bestDist = d; bestIdx = idx; }
+    });
+    const pad = (n) => String(n).padStart(2, '0');
+    if (carCount) carCount.textContent = `${pad(bestIdx + 1)} / ${pad(cards.length)}`;
+    if (carPrev) carPrev.disabled = bestIdx <= 0;
+    if (carNext) carNext.disabled = bestIdx >= cards.length - 1;
+  }
+
+  function renderMobileCarousel() {
+    if (!carTrack) return;
+    const visibleRows = getRows().filter((li) => activeCat === 'all' || li.dataset.cat === activeCat);
+    carTrack.innerHTML = '';
+
+    visibleRows.forEach((li) => {
+      const card = document.createElement('article');
+      card.className = 'v4-mcard';
+
+      const frame = document.createElement('div');
+      frame.className = 'v4-mcard-frame';
+      frame.tabIndex = 0;
+      frame.setAttribute('role', 'button');
+      frame.setAttribute('aria-label', `Expand ${li.dataset.title || 'artwork'}`);
+
+      const img = document.createElement('img');
+      img.src = li.dataset.img || '';
+      img.alt = li.dataset.title || '';
+
+      const badge = document.createElement('span');
+      badge.className = 'v4-preview-badge';
+      badge.textContent = li.dataset.status || 'Available';
+
+      frame.append(img, badge);
+      frame.addEventListener('click', () => {
+        setActiveItemFromRow(li);
+        openModal();
+      });
+
+      const body = document.createElement('div');
+      body.className = 'v4-mcard-body';
+
+      const top = document.createElement('div');
+      const meta = document.createElement('span');
+      meta.className = 'v4-mcard-meta';
+      meta.textContent = li.dataset.meta || '';
+      const h3 = document.createElement('h3');
+      h3.textContent = li.dataset.title || '';
+      const story = document.createElement('p');
+      story.className = 'v4-mcard-story';
+      story.textContent = li.dataset.story || '';
+      top.append(meta, h3, story);
+
+      const actions = document.createElement('div');
+      actions.className = 'v4-mcard-actions';
+
+      const inqBtn = document.createElement('button');
+      inqBtn.type = 'button';
+      inqBtn.className = 'v4-btn v4-btn--primary';
+      inqBtn.textContent = 'Inquire →';
+      inqBtn.addEventListener('click', () => jumpToInquiryWithPiece(li.dataset.title || ''));
+
+      const viewBtn = document.createElement('button');
+      viewBtn.type = 'button';
+      viewBtn.className = 'v4-btn v4-btn--outline';
+      viewBtn.textContent = 'Full View';
+      viewBtn.addEventListener('click', () => {
+        setActiveItemFromRow(li);
+        openModal();
+      });
+
+      actions.append(inqBtn, viewBtn);
+      body.append(top, actions);
+      card.append(frame, body);
+      carTrack.appendChild(card);
+    });
+
+    carTrack.scrollLeft = 0;
+    updateCarouselStatus();
+  }
+
+  let carRaf = null;
+  carTrack?.addEventListener('scroll', () => {
+    if (carRaf) return;
+    carRaf = requestAnimationFrame(() => {
+      carRaf = null;
+      updateCarouselStatus();
+    });
+  }, { passive: true });
+
+  function stepCarousel(dir) {
+    if (!carTrack) return;
+    const card = carTrack.querySelector('.v4-mcard');
+    const step = (card ? card.getBoundingClientRect().width : 300) + 14;
+    carTrack.scrollBy({ left: dir * step, behavior: 'smooth' });
+  }
+  carPrev?.addEventListener('click', () => stepCarousel(-1));
+  carNext?.addEventListener('click', () => stepCarousel(1));
+
   function applyCategoryFilter(cat) {
     activeCat = cat || 'all';
     let first = null;
@@ -355,7 +485,9 @@
       if (show && !first) first = li;
     });
     if (first) selectPeekRow(first);
+    renderMobileCarousel();
   }
+  renderMobileCarousel();
 
   document.querySelectorAll('.v4-filter').forEach((btn) => {
     btn.addEventListener('click', () => {

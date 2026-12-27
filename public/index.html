@@ -128,7 +128,7 @@
       <div class="v4-sec-head">
         <div>
           <p class="v4-eyebrow">02 &middot; Darkroom Archive</p>
-          <h2 class="v4-h2">Hover or select a work to inspect the canvas.</h2>
+          <h2 class="v4-h2"><span class="v4-desk-only">Hover or select a work to inspect the canvas.</span><span class="v4-mob-only">Swipe to inspect each canvas.</span></h2>
         </div>
         <div class="v4-filters" role="group" aria-label="Filter catalogue">
           <button type="button" class="v4-filter active" id="v4-filter-all" data-cat="all">All (11)</button>
@@ -235,6 +235,18 @@
               <button type="button" class="v4-btn v4-btn--primary" id="v4-inquire-piece">Inquire About Piece &rarr;</button>
               <button type="button" class="v4-btn v4-btn--outline" id="v4-open-modal-btn">Full Plate View</button>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Scroll-Snap Carousel (auto-populated from archive items) -->
+      <div class="v4-mobile-carousel-wrap" id="v4-mobile-carousel">
+        <div class="v4-carousel-track" id="v4-carousel-track" role="region" aria-label="Scrollable artwork carousel"></div>
+        <div class="v4-carousel-bar">
+          <span class="v4-car-count" id="v4-car-count">01 / 11</span>
+          <div class="v4-car-nav">
+            <button type="button" class="v4-car-btn" id="v4-car-prev" aria-label="Previous artwork">&larr;</button>
+            <button type="button" class="v4-car-btn" id="v4-car-next" aria-label="Next artwork">&rarr;</button>
           </div>
         </div>
       </div>
