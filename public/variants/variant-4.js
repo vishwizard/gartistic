@@ -160,6 +160,22 @@
       }
     });
 
+    let tapDecayTimer = null;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.v4-stage-overlay')) return;
+      const { nx, ny } = pointerCoords(e);
+      targetX = nx;
+      targetY = ny;
+      liquidUniforms.uMouse.value.set(nx, ny);
+      hoverTarget = 1;
+      velo = Math.max(velo, 0.72);
+      needsRender = true;
+      if (e.pointerType !== 'mouse') {
+        clearTimeout(tapDecayTimer);
+        tapDecayTimer = setTimeout(() => { hoverTarget = 0; needsRender = true; }, 420);
+      }
+    });
+
     stage.addEventListener('mouseleave', () => {
       hoverTarget = 0;
       needsRender = true;
