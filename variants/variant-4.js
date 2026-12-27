@@ -43,7 +43,7 @@
   const fallbackImg = document.getElementById('v4-stage-fallback');
   const stageTitle = document.getElementById('v4-stage-title');
   const stageLabel = document.getElementById('v4-stage-label');
-  let texLoader, liquidUniforms, renderer;
+  let texLoader, liquidUniforms, renderer, markCanvasDirty;
 
   function loadPaintingTexture(url) {
     if (!texLoader || !liquidUniforms) return;
@@ -53,6 +53,7 @@
       tex.magFilter = THREE.LinearFilter;
       liquidUniforms.uTex.value = tex;
       liquidUniforms.uImgAspect.value = tex.image.width / Math.max(1, tex.image.height);
+      if (markCanvasDirty) markCanvasDirty();
     });
   }
 
@@ -76,6 +77,7 @@
       uTime:      { value: 0 },
       uMouse:     { value: new THREE.Vector2(0.5, 0.5) },
       uVelo:      { value: 0 },
+      uHover:     { value: 0 },
       uAspect:    { value: rect.width / Math.max(1, rect.height) },
       uImgAspect: { value: 0.8 }
     };
@@ -88,6 +90,7 @@
         uniform float uTime;
         uniform vec2 uMouse;
         uniform float uVelo;
+        uniform float uHover;
         uniform float uAspect;
         uniform float uImgAspect;
         varying vec2 vUv;
@@ -103,14 +106,14 @@
           vec2 diff = vUv - uMouse;
           diff.x *= uAspect;
           float dist = length(diff);
-          float ripple = exp(-dist * 5.0) * sin(dist * 24.0 - uTime * 5.0) * (0.012 + uVelo * 0.025);
+          float ripple = exp(-dist * 5.5) * sin(dist * 22.0 - uTime * 5.5) * (uVelo * 0.014);
           vec2 dir = dist > 0.001 ? normalize(diff) : vec2(0.0);
 
-          float r = texture2D(uTex, clamp(uv + dir * ripple * 1.15, 0.0, 1.0)).r;
+          float r = texture2D(uTex, clamp(uv + dir * ripple * 1.12, 0.0, 1.0)).r;
           float g = texture2D(uTex, clamp(uv + dir * ripple, 0.0, 1.0)).g;
-          float b = texture2D(uTex, clamp(uv + dir * ripple * 0.85, 0.0, 1.0)).b;
+          float b = texture2D(uTex, clamp(uv + dir * ripple * 0.88, 0.0, 1.0)).b;
           vec3 col = vec3(r, g, b);
-          col += vec3(0.79, 0.64, 0.35) * exp(-dist * 4.5) * (0.06 + uVelo * 0.14);
+          col += vec3(0.79, 0.64, 0.35) * exp(-dist * 5.0) * (uHover * 0.05 + uVelo * 0.11);
           gl_FragColor = vec4(col, 1.0);
         }
       `
@@ -119,27 +122,74 @@
     scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
     loadPaintingTexture(fallbackImg.src);
 
-    let targetX = 0.5, targetY = 0.5, velo = 0;
-    stage.addEventListener('mousemove', (e) => {
+    let targetX = 0.5, targetY = 0.5, velo = 0, hoverTarget = 0, hoverAmount = 0;
+    let needsRender = true;
+    markCanvasDirty = () => { needsRender = true; };
+
+    function pointerCoords(e) {
       const r = stage.getBoundingClientRect();
-      const nx = (e.clientX - r.left) / r.width;
-      const ny = 1 - (e.clientY - r.top) / r.height;
-      velo = Math.min(1, velo + Math.hypot(nx - targetX, ny - targetY) * 4.5);
+      return {
+        nx: Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+        ny: Math.max(0, Math.min(1, 1 - (e.clientY - r.top) / Math.max(1, r.height)))
+      };
+    }
+
+    stage.addEventListener('mouseenter', (e) => {
+      const { nx, ny } = pointerCoords(e);
       targetX = nx;
       targetY = ny;
+      liquidUniforms.uMouse.value.set(nx, ny);
+      hoverTarget = 1;
+      velo = Math.max(velo, 0.55);
+      needsRender = true;
     });
-    stage.addEventListener('mouseleave', () => { targetX = 0.5; targetY = 0.5; });
+
+    stage.addEventListener('mousemove', (e) => {
+      if (e.target.closest('.v4-stage-overlay')) {
+        hoverTarget = 0;
+        return;
+      }
+      const { nx, ny } = pointerCoords(e);
+      const moved = Math.hypot(nx - targetX, ny - targetY);
+      hoverTarget = 1;
+      if (moved > 0.001) {
+        velo = Math.min(1, velo + moved * 3.5);
+        targetX = nx;
+        targetY = ny;
+        needsRender = true;
+      }
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      hoverTarget = 0;
+      needsRender = true;
+    });
 
     const clock = new THREE.Clock();
     function tick() {
       requestAnimationFrame(tick);
       if (!liquidUniforms.uTex.value) return;
-      liquidUniforms.uTime.value = clock.getElapsedTime();
-      liquidUniforms.uMouse.value.x += (targetX - liquidUniforms.uMouse.value.x) * 0.09;
-      liquidUniforms.uMouse.value.y += (targetY - liquidUniforms.uMouse.value.y) * 0.09;
-      velo *= 0.92;
-      liquidUniforms.uVelo.value = velo;
-      renderer.render(scene, camera);
+
+      const dt = Math.min(0.05, clock.getDelta());
+      const prevVelo = velo;
+      const prevHover = hoverAmount;
+
+      if (velo > 0) {
+        velo *= Math.exp(-dt * 6.0);
+        if (velo < 0.002) velo = 0;
+      }
+      hoverAmount += (hoverTarget - hoverAmount) * Math.min(1, dt * 8.0);
+      if (hoverTarget === 0 && hoverAmount < 0.002) hoverAmount = 0;
+
+      if (velo > 0 || hoverAmount > 0 || prevVelo > 0 || prevHover > 0 || needsRender) {
+        liquidUniforms.uTime.value += dt;
+        liquidUniforms.uMouse.value.x += (targetX - liquidUniforms.uMouse.value.x) * Math.min(1, dt * 10.0);
+        liquidUniforms.uMouse.value.y += (targetY - liquidUniforms.uMouse.value.y) * Math.min(1, dt * 10.0);
+        liquidUniforms.uVelo.value = velo;
+        liquidUniforms.uHover.value = hoverAmount;
+        renderer.render(scene, camera);
+        needsRender = false;
+      }
     }
     tick();
 
@@ -147,7 +197,11 @@
       const r = stage.getBoundingClientRect();
       renderer.setSize(r.width, r.height, false);
       liquidUniforms.uAspect.value = r.width / Math.max(1, r.height);
+      needsRender = true;
     });
+
+    // Expose shader state strictly for automated verification
+    stage._liquidDebug = () => ({ velo, hover: hoverAmount });
   }
   initLiquidCanvas();
 
