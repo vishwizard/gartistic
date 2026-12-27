@@ -325,12 +325,12 @@
   // Artwork Stats + Rendering
   function updateStats() {
     const oilCount = artworks.filter((a) => a.category === 'oil').length;
-    const digitalCount = artworks.filter((a) => a.category === 'digital').length;
+    const otherCount = artworks.filter((a) => a.category === 'sketch' || a.category === 'digital').length;
     const heroCount = artworks.filter((a) => a.featuredHero).length;
     const newInqCount = inquiries.filter((i) => i.status === 'new').length;
 
     statTotal.textContent = String(artworks.length);
-    statSplit.textContent = `${oilCount} / ${digitalCount}`;
+    statSplit.textContent = `${oilCount} / ${otherCount}`;
     statHero.textContent = `${Math.min(heroCount, 3)} / 3`;
     statInq.textContent = String(inquiries.length);
     inqBadge.textContent = String(newInqCount);
@@ -340,6 +340,7 @@
   function renderArtworks() {
     const filtered = artworks.filter((a) => {
       if (artFilter === 'oil' && a.category !== 'oil') return false;
+      if (artFilter === 'sketch' && a.category !== 'sketch') return false;
       if (artFilter === 'digital' && a.category !== 'digital') return false;
       if (artFilter === 'hero' && !a.featuredHero) return false;
       if (artQuery && !a.title.toLowerCase().includes(artQuery)) return false;

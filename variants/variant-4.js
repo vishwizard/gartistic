@@ -182,10 +182,10 @@
 
     // Pinned Scroll Photo-Chapters Wipe
     const chapterMeta = [
-      { step: 'Chapter 01 / 04', title: '01. Nocturnal Observation', desc: 'Walking silent streets after rainfall, studying how warm amber light reflects off dark stone and wet slate.' },
-      { step: 'Chapter 02 / 04', title: '02. Instinctive Study', desc: 'Rough silhouettes pulled out of toned grounds, ten charcoal sketches in an hour so only raw momentum survives.' },
-      { step: 'Chapter 03 / 04', title: '03. Layered Glazing', desc: 'Translucent coats of oil and cold wax built patiently across weeks so dark passages glow from within.' },
-      { step: 'Chapter 04 / 04', title: '04. Final Exhibition Piece', desc: 'When the studio lights drop and the canvas still holds the entire room in quiet tension, the work is complete.' }
+      { step: 'Chapter 01 / 04', title: '01. Architectural Linework', desc: 'Precision pen-and-ink architecture mapping horizons, geometry, and riverfront stillness before a drop of colour is mixed.' },
+      { step: 'Chapter 02 / 04', title: '02. Expressive Graphite', desc: 'High-contrast charcoal and graphite portraiture building velvet shadows, fine ornaments, and quiet emotion.' },
+      { step: 'Chapter 03 / 04', title: '03. Saturated Acrylics & Motif', desc: 'Blooming pink lotuses, gold glazes, and luminous blues bringing devotional storytelling vividly onto canvas.' },
+      { step: 'Chapter 04 / 04', title: '04. Signed Exhibition Canvas', desc: 'Finished under warm studio light and signed by hand — vibrant acrylics alive with sacred rhythm and warmth.' }
     ];
 
     const wipes = [...document.querySelectorAll('.v4-ch-wipe')];
@@ -223,6 +223,9 @@
   /* 6. Darkroom Hover-Peek Archive + Live Database Sync + Modal Lightbox */
   const peekList = document.getElementById('v4-peek-list');
   const filterAllBtn = document.getElementById('v4-filter-all');
+  const filterOilBtn = document.getElementById('v4-filter-oil');
+  const filterSketchBtn = document.getElementById('v4-filter-sketch');
+  const filterDigitalBtn = document.getElementById('v4-filter-digital');
   const pImg = document.getElementById('v4-preview-img');
   const pTitle = document.getElementById('v4-p-title');
   const pMeta = document.getElementById('v4-p-meta');
@@ -231,12 +234,12 @@
   const pStatus = document.getElementById('v4-p-status');
   let activeCat = 'all';
   let activeItem = {
-    title: 'Echoes of Ember',
-    status: 'Edition 4 / 15',
-    meta: 'Digital Synthesis · 90 × 120 cm · 2024',
+    title: 'Tandav of Devotion',
+    status: 'Original Available',
+    meta: 'Acrylic & Gold Glaze on Canvas · 90 × 120 cm · 2025',
     price: '',
-    story: 'Born during a late-night downpour overlooking empty railyards. Electric amber and ochre cut through cold slate shadow.',
-    img: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&h=1120&fit=crop&auto=format&q=85'
+    story: 'Signed canvas capturing Shiva and Shakti suspended inside sunlit golden ochre washes and midnight cobalt rhythm.',
+    img: 'assets/art/works/shiva-shakti-tandav.jpg'
   };
 
   function getRows() {
@@ -365,7 +368,13 @@
       if (peekList) {
         peekList.innerHTML = '';
         list.forEach((art, idx) => peekList.appendChild(buildPeekRowElement(art, idx === 0)));
+        const oilCount = list.filter((a) => a.category === 'oil').length;
+        const sketchCount = list.filter((a) => a.category === 'sketch').length;
+        const digitalCount = list.filter((a) => a.category === 'digital').length;
         if (filterAllBtn) filterAllBtn.textContent = `All (${list.length})`;
+        if (filterOilBtn) filterOilBtn.hidden = oilCount === 0;
+        if (filterSketchBtn) filterSketchBtn.hidden = sketchCount === 0;
+        if (filterDigitalBtn) filterDigitalBtn.hidden = digitalCount === 0;
         preloadRowImages();
         applyCategoryFilter(activeCat);
       }

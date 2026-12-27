@@ -8,142 +8,199 @@ const DATA_DIR = path.join(__dirname, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const LOCAL_DB_PATH = path.join(DATA_DIR, 'studio-db.json');
 
+function normalizeCategory(cat) {
+  if (cat === 'sketch') return 'sketch';
+  if (cat === 'digital') return 'digital';
+  return 'oil';
+}
+
 const DEFAULT_ARTWORKS = [
   {
-    title: 'Echoes of Ember',
-    category: 'digital',
-    mediumShort: 'Digital Pigment',
-    mediumFull: 'Digital Synthesis',
+    title: 'Tandav of Devotion',
+    category: 'oil',
+    mediumShort: 'Acrylic on Canvas',
+    mediumFull: 'Acrylic & Gold Glaze on Canvas',
     dimensions: '90 × 120 cm',
-    year: '2024',
-    status: 'Edition 4 / 15',
-    badgeShort: 'Edition 4/15',
+    year: '2025',
+    status: 'Original Available',
+    badgeShort: 'Original',
     price: '',
-    story: 'Born during a late-night downpour overlooking empty streets. Electric amber and ochre cut through cold slate shadow.',
-    imageUrl: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Signed canvas capturing Shiva and Shakti suspended inside sunlit golden ochre washes and midnight cobalt rhythm.',
+    imageUrl: 'assets/art/works/shiva-shakti-tandav.jpg',
     mediaId: null,
     featuredHero: true,
     visible: true,
     sortOrder: 1
   },
   {
-    title: 'Midnight Cathedral',
+    title: 'Prismatic Stallion',
     category: 'oil',
-    mediumShort: 'Oil on Linen',
-    mediumFull: 'Oil & Cold Wax on Linen',
-    dimensions: '140 × 180 cm',
-    year: '2024',
+    mediumShort: 'Impasto on Canvas',
+    mediumFull: 'Acrylic Impasto on Obsidian Canvas',
+    dimensions: '80 × 100 cm',
+    year: '2025',
     status: 'Original Available',
     badgeShort: 'Original',
     price: '',
-    story: 'Fourteen translucent layers of Prussian blue and bone black built over seven weeks so the painting breathes as evening drops.',
-    imageUrl: 'https://images.unsplash.com/photo-1549490349-8643362247b5?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Electric magenta, turquoise, and cadmium palette-knife strokes breaking forward out of pure obsidian blackness.',
+    imageUrl: 'assets/art/works/prismatic-stallion.jpg',
     mediaId: null,
     featuredHero: true,
     visible: true,
     sortOrder: 2
   },
   {
-    title: 'Neural Bloom',
-    category: 'digital',
-    mediumShort: 'Digital',
-    mediumFull: 'Hand-Overpainted Digital',
-    dimensions: '100 × 125 cm',
-    year: '2024',
-    status: 'Edition 2 / 10',
-    badgeShort: 'Edition 2/10',
+    title: 'Cobalt Awakening',
+    category: 'oil',
+    mediumShort: 'Oil & Acrylic',
+    mediumFull: 'Textured Acrylic & Oil on Canvas',
+    dimensions: '85 × 125 cm',
+    year: '2025',
+    status: 'Original Available',
+    badgeShort: 'Original',
     price: '',
-    story: 'Expressive charcoal and pigment gaze emerging over layered generative warm light textures.',
-    imageUrl: 'https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Serene indigo and ultramarine meditation warmed by saffron bursts and a golden lotus resting across closed eyes.',
+    imageUrl: 'assets/art/works/cobalt-buddha.jpg',
     mediaId: null,
-    featuredHero: false,
+    featuredHero: true,
     visible: true,
     sortOrder: 3
   },
   {
-    title: 'Submerged Light',
+    title: 'Raas & Lotus',
     category: 'oil',
-    mediumShort: 'Mixed Media',
-    mediumFull: 'Mixed Media on Panel',
-    dimensions: '110 × 140 cm',
-    year: '2023',
+    mediumShort: 'Acrylic on Canvas',
+    mediumFull: 'Acrylic & Gold Detail on Canvas',
+    dimensions: '110 × 85 cm',
+    year: '2025',
     status: 'Original Available',
     badgeShort: 'Original',
     price: '',
-    story: 'Heavy textured paper collage scraped back to reveal warm gilded underpainting beneath gallery spotlights.',
-    imageUrl: 'https://images.unsplash.com/photo-1482160549825-59d1b23cb208?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Radha drawing melody from the bamboo flute beside Krishna amidst unfolding pink lotuses and an iridescent peacock feather.',
+    imageUrl: 'assets/art/works/radha-krishna-lotus.jpg',
     mediaId: null,
     featuredHero: false,
     visible: true,
     sortOrder: 4
   },
   {
-    title: 'The Last Garden',
-    category: 'oil',
-    mediumShort: 'Oil on Canvas',
-    mediumFull: 'Oil on Raw Canvas',
-    dimensions: '150 × 190 cm',
-    year: '2023',
+    title: 'Flute of Vrindavan',
+    category: 'sketch',
+    mediumShort: 'Graphite & Charcoal',
+    mediumFull: 'Graphite & Charcoal on Heavy Grain Canvas',
+    dimensions: '90 × 90 cm',
+    year: '2024',
     status: 'Prints Available',
     badgeShort: 'Print Run',
     price: '',
-    story: 'Botanical forms emerging out of soot black and raw umber, sculpted entirely with wide palette knives.',
-    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'High-contrast monochrome portrait balancing velvet charcoal shadows with finely shaded silver ornaments and peacock crown.',
+    imageUrl: 'assets/art/works/krishna-flute-graphite.jpg',
     mediaId: null,
-    featuredHero: true,
+    featuredHero: false,
     visible: true,
     sortOrder: 5
   },
   {
-    title: 'Fractured Dusk',
-    category: 'digital',
-    mediumShort: 'Digital',
-    mediumFull: 'Metallic Giclee Print',
-    dimensions: '80 × 100 cm',
-    year: '2023',
-    status: 'Edition 7 / 20',
-    badgeShort: 'Edition 7/20',
+    title: 'Sanctum Mandala',
+    category: 'oil',
+    mediumShort: 'Folk Acrylic',
+    mediumFull: 'Traditional Folk Acrylic on Canvas',
+    dimensions: '80 × 120 cm',
+    year: '2024',
+    status: 'Original Available',
+    badgeShort: 'Original',
     price: '',
-    story: 'Vertical sweeps of crimson, burnt sienna, and ultramarine sliding across stark archival cotton rag.',
-    imageUrl: 'https://images.unsplash.com/photo-1543857778-c4a1a3e0b2eb?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Symmetrical celestial medallion framed in emerald flora and saffron twin swans inspired by classical Indian mural craft.',
+    imageUrl: 'assets/art/works/sanctum-mandala.jpg',
     mediaId: null,
     featuredHero: false,
     visible: true,
     sortOrder: 6
   },
   {
-    title: 'Signal Decay',
-    category: 'digital',
-    mediumShort: 'Digital',
-    mediumFull: 'Shader Study & Charcoal',
-    dimensions: '95 × 120 cm',
-    year: '2022',
-    status: 'Edition 1 / 5',
-    badgeShort: 'Edition 1/5',
+    title: 'Amber Current',
+    category: 'oil',
+    mediumShort: 'Acrylic on Canvas',
+    mediumFull: 'Modernist Acrylic on Stretched Canvas',
+    dimensions: '80 × 120 cm',
+    year: '2024',
+    status: 'Original Available',
+    badgeShort: 'Original',
     price: '',
-    story: 'Deep woodland shadow trapped mid-transition between digital fluid simulation and classical pigment.',
-    imageUrl: 'https://images.unsplash.com/photo-1515405295579-ba7b45403062?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Sculptural ribboned contours of ochre, burnt sienna, and sky blue sweeping through quiet velocity.',
+    imageUrl: 'assets/art/works/amber-current-horse.jpg',
     mediaId: null,
     featuredHero: false,
     visible: true,
     sortOrder: 7
   },
   {
-    title: 'Portrait of Rain',
-    category: 'oil',
-    mediumShort: 'Oil on Linen',
-    mediumFull: 'Oil & Charcoal on Linen',
-    dimensions: '120 × 150 cm',
-    year: '2022',
+    title: 'Cobblestone Archway',
+    category: 'sketch',
+    mediumShort: 'Pen & Ink',
+    mediumFull: 'Archival Fineliner Pen & Ink on Canvas',
+    dimensions: '85 × 125 cm',
+    year: '2024',
     status: 'Original Available',
     badgeShort: 'Original',
     price: '',
-    story: 'Turpentine washes and raw impasto strokes capturing warm amber light breaking across dark canvas.',
-    imageUrl: 'https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=900&h=1120&fit=crop&auto=format&q=85',
+    story: 'Dense architectural cross-hatching tracing arched ironwork, stone bridges, and bare winter branches in stark black and ivory.',
+    imageUrl: 'assets/art/works/cobblestone-archway-ink.jpg',
     mediaId: null,
     featuredHero: false,
     visible: true,
     sortOrder: 8
+  },
+  {
+    title: 'Cumberland Skyline',
+    category: 'sketch',
+    mediumShort: 'Architectural Ink',
+    mediumFull: 'Architectural Pen & Ink on Wide Canvas',
+    dimensions: '120 × 80 cm',
+    year: '2024',
+    status: 'Prints Available',
+    badgeShort: 'Print Run',
+    price: '',
+    story: 'Precision linework study of geometric glass towers and riverfront ripples rendered stroke-by-stroke without colour.',
+    imageUrl: 'assets/art/works/cumberland-skyline-ink.jpg',
+    mediaId: null,
+    featuredHero: false,
+    visible: true,
+    sortOrder: 9
+  },
+  {
+    title: 'Saffron Sanctity',
+    category: 'oil',
+    mediumShort: 'Oil & Gold Accent',
+    mediumFull: 'Figurative Oil & Acrylic on Canvas',
+    dimensions: '95 × 140 cm',
+    year: '2024',
+    status: 'Commission Study',
+    badgeShort: 'Studio Study',
+    price: '',
+    story: 'Enthroned figurative portrait studying heavy luminous saffron folds, carved gilt relief, and deep carmine velvet drapery.',
+    imageUrl: 'assets/art/works/saffron-sanctity.jpg',
+    mediaId: null,
+    featuredHero: false,
+    visible: true,
+    sortOrder: 10
+  },
+  {
+    title: 'Solar Magnolia',
+    category: 'oil',
+    mediumShort: 'Botanical Acrylic',
+    mediumFull: 'Acrylic Colour-Field & Ink on Canvas',
+    dimensions: '80 × 120 cm',
+    year: '2025',
+    status: 'Original Available',
+    badgeShort: 'Original',
+    price: '',
+    story: 'Crisp botanical ink petals floating across geometric planes of turquoise sky, sun yellow, and coral.',
+    imageUrl: 'assets/art/works/solar-magnolia.jpg',
+    mediaId: null,
+    featuredHero: false,
+    visible: true,
+    sortOrder: 11
   }
 ];
 
@@ -168,11 +225,13 @@ function formatMeta(doc) {
 
 function normalizeArtwork(doc) {
   const id = String(doc._id || doc.id);
+  const category = normalizeCategory(doc.category);
+  const fallbackMedium = category === 'sketch' ? 'Pen & Ink / Graphite' : (category === 'digital' ? 'Digital Pigment' : 'Acrylic & Oil on Canvas');
   return {
     id,
     title: doc.title || '',
-    category: doc.category === 'digital' ? 'digital' : 'oil',
-    mediumShort: doc.mediumShort || (doc.category === 'digital' ? 'Digital Pigment' : 'Oil on Linen'),
+    category,
+    mediumShort: doc.mediumShort || fallbackMedium,
     mediumFull: doc.mediumFull || doc.mediumShort || '',
     dimensions: doc.dimensions || '',
     year: doc.year || '',
@@ -292,15 +351,18 @@ async function seedInitialArtworks() {
   const now = new Date();
   if (mode === 'mongodb') {
     const col = mongoDb.collection('artworks');
-    const count = await col.countDocuments();
-    if (count === 0) {
+    const docs = await col.find({}, { projection: { imageUrl: 1, mediaId: 1 } }).toArray();
+    const onlyStockUnsplash = docs.length > 0 && docs.every((d) => !d.mediaId && String(d.imageUrl || '').includes('images.unsplash.com'));
+    if (docs.length === 0 || onlyStockUnsplash) {
+      if (onlyStockUnsplash) await col.deleteMany({});
       await col.insertMany(DEFAULT_ARTWORKS.map((a) => ({ ...a, createdAt: now, updatedAt: now })));
     }
     return;
   }
 
   const db = readLocalDb();
-  if (db.artworks.length === 0) {
+  const onlyStockLocal = db.artworks.length > 0 && db.artworks.every((d) => !d.mediaId && String(d.imageUrl || '').includes('images.unsplash.com'));
+  if (db.artworks.length === 0 || onlyStockLocal) {
     db.artworks = DEFAULT_ARTWORKS.map((a, i) => ({
       ...a,
       id: `seed-${i + 1}-${crypto.randomBytes(4).toString('hex')}`,
@@ -410,7 +472,7 @@ async function createArtwork(payload) {
   const now = new Date();
   const doc = {
     title: payload.title,
-    category: payload.category === 'digital' ? 'digital' : 'oil',
+    category: normalizeCategory(payload.category),
     mediumShort: payload.mediumShort,
     mediumFull: payload.mediumFull,
     dimensions: payload.dimensions,

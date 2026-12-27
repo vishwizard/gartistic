@@ -276,13 +276,20 @@ app.get('/api/admin/artworks', requireAuth, async (_req, res) => {
   }
 });
 
+function parseCategory(raw) {
+  if (raw === 'sketch') return 'sketch';
+  if (raw === 'digital') return 'digital';
+  return 'oil';
+}
+
 app.post('/api/admin/artworks', requireAuth, upload.single('image'), async (req, res) => {
   try {
     const title = String(req.body?.title || '').trim();
     if (!title) return res.status(400).json({ error: 'Artwork title is required.' });
 
-    const category = req.body?.category === 'digital' ? 'digital' : 'oil';
-    const mediumFull = String(req.body?.mediumFull || '').trim() || (category === 'digital' ? 'Digital Synthesis' : 'Oil on Linen');
+    const category = parseCategory(req.body?.category);
+    const defaultMedium = category === 'sketch' ? 'Pen & Ink / Graphite' : (category === 'digital' ? 'Digital Pigment' : 'Acrylic & Oil on Canvas');
+    const mediumFull = String(req.body?.mediumFull || '').trim() || defaultMedium;
     const mediumShort = String(req.body?.mediumShort || '').trim() || mediumFull;
     const dimensions = String(req.body?.dimensions || '').trim() || '100 × 125 cm';
     const year = String(req.body?.year || new Date().getFullYear()).trim().slice(0, 12);
@@ -349,7 +356,7 @@ app.put('/api/admin/artworks/:id', requireAuth, upload.single('image'), async (r
       if (!t) return res.status(400).json({ error: 'Title cannot be empty.' });
       patch.title = t;
     }
-    if (req.body?.category !== undefined) patch.category = req.body.category === 'digital' ? 'digital' : 'oil';
+    if (req.body?.category !== undefined) patch.category = parseCategory(req.body.category);
     if (req.body?.mediumFull !== undefined) {
       patch.mediumFull = String(req.body.mediumFull).trim();
       patch.mediumShort = String(req.body.mediumShort || patch.mediumFull).trim();
